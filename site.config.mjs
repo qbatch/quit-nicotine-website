@@ -29,5 +29,5 @@ export default {
   // Privacy policy and terms stay marked as drafts until legal review.
   legalApproved: false,
   effectiveDate: null,
-  lastUpdated: '4 December 2026',
+  lastUpdated: '8 December 2026',
 };

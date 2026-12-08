@@ -97,11 +97,11 @@ export const faqList = (items) => `<div class="faq">${items.map(([q, a]) =>
   `<details><summary><span>${q}</span></summary><div class="faq-body">${a}</div></details>`).join('')}</div>`;
 
 export const FREE_FEATURES = () => [
-  'Personal quit or cut-down plan',
+  'Personal quit, cut-down or step-down plan',
   'Nicotine logging and history',
-  'Savings estimate',
+  'Savings estimate, savings goal and milestones',
   'Daily check-ins',
-  `Craving support${config.guidedExercisesAvailable ? '' : ': five-minute or untimed session'}`,
+  `Craving support${config.guidedExercisesAvailable ? '' : ': timed or untimed session and short games'}`,
   'Slip recording',
   `Support contacts${config.supportResourcesAvailable ? '' : ' (list awaiting review)'}`,
   'Data export and deletion',
