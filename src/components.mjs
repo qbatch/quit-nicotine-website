@@ -16,13 +16,34 @@ export const FOOTER = [
   ['Legal', [['/privacy-policy/', 'Privacy Policy'], ['/terms/', 'Terms and Conditions']]],
 ];
 
-/** The app's own mark; geometry matches scripts/make_app_icon.swift in the iOS repository. */
-export const sprout = (cls = 'sprout') => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-<path class="s-stem" d="M50 94Q46 72 50 52" fill="none" stroke-width="7.5" stroke-linecap="round"/>
-<path class="s-right" d="M50 54C49.1 20.9 66.1 5.2 96 8C96.9 41.1 79.9 56.8 50 54Z"/>
-<path class="s-left" d="M50 58C50.8 32.1 36 19.800 10 22C9.200 47.900 24 60.200 50 58Z"/></svg>`;
+/** The app's Fresh Loop mark; geometry matches SproutMark in the iOS DesignSystem. */
+export const mark = (cls = 'mark') => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="m-ring" d="M74.5 32.7A30 30 0 1 1 50 20" fill="none" stroke-width="14" stroke-linecap="round"/><circle class="m-dot" cx="70" cy="17" r="10"/></svg>`;
+
+/** Simplified product drawings in the app's series colours. */
+export const PRODUCTS = [
+  ['vape', 'Vape', '<rect class="f2" x="17" y="4" width="14" height="9" rx="3"/><rect class="f1" x="13" y="13" width="22" height="31" rx="8"/><rect class="f2" x="21" y="21" width="6" height="14" rx="3"/>'],
+  ['cigarette', 'Cigarettes', '<g transform="rotate(-38 24 24)"><rect class="f2" x="2" y="19" width="44" height="10" rx="3"/><rect class="f1" x="2" y="19" width="12" height="10" rx="3"/></g>'],
+  ['pouch', 'Nicotine pouches', '<circle class="f1" cx="24" cy="24" r="21"/><circle class="s2" cx="24" cy="24" r="14" fill="none" stroke-width="3"/><rect class="f2" x="15" y="20" width="18" height="8" rx="4"/>'],
+  ['pod', 'Pods', '<rect class="f2" x="15" y="4" width="18" height="14" rx="4"/><rect class="f1" x="11" y="18" width="26" height="27" rx="7"/><circle class="f2" cx="24" cy="31" r="4.5"/>'],
+  ['sheesha', 'Sheesha', '<rect class="f1" x="16" y="3" width="16" height="6" rx="3"/><rect class="f1" x="21" y="7" width="6" height="22"/><circle class="f1" cx="24" cy="32" r="13"/><rect class="f1" x="15" y="43" width="18" height="4" rx="2"/>'],
+];
+
+export const productStrip = () => `<ul class="products">${PRODUCTS.map(([id, name, art]) =>
+  `<li class="tint-${id}"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">${art}</svg><span>${name}</span></li>`).join('')}</ul>`;
 
 const ICONS = {
+  plus: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  help: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.6 5.6 3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.500 14.500l-3.900 3.900"/>',
+  chart: '<path d="M5 20v-7M12 20V4M19 20v-11"/>',
+  flag: '<path d="M6 21V4M6 5h12l-3 4 3 4H6"/>',
+  lock: '<rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/>',
+  watch: '<rect x="6" y="6.500" width="12" height="11" rx="3.500"/><path d="M9 6.500 9.700 2.500h4.600l.7 4M9 17.500l.7 4h4.600l.7-4M12 9.500V12l1.800 1"/>',
+  widget: '<rect x="3.500" y="3.500" width="7.500" height="7.500" rx="2"/><rect x="13" y="3.500" width="7.500" height="7.500" rx="2"/><rect x="3.500" y="13" width="17" height="7.500" rx="2"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.700 2.700L16 9.500"/>',
+  file: '<path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M12 11.500v6M9.500 15l2.500 2.500 2.500-2.500"/>',
+  phone: '<rect x="6.500" y="2.500" width="11" height="19" rx="3"/><path d="M10.500 18.500h3"/>',
+  card: '<rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3 10h18M7 15h3"/>',
+  tool: '<path d="M14.500 6a4 4 0 0 0 5 5l-8.700 8.700a2.100 2.100 0 0 1-3-3L16.500 8"/><path d="M14.500 6a4 4 0 0 1 4-2.500L16 6l2 2 2.500-2.500"/>',
   offline: '<path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="m9 12 2 2 4-4"/>',
   account: '<circle cx="12" cy="9" r="3.5"/><path d="M5.500 19c1.2-3 3.600-4.500 6.500-4.500s5.300 1.500 6.500 4.500"/><path d="M4 4l16 16"/>',
   ads: '<rect x="3.500" y="6" width="17" height="12" rx="2"/><path d="M4 4l16 16"/>',
@@ -55,18 +76,30 @@ export const paidTag = () => tag('paid', config.programAvailable ? 'Paid' : 'Pai
  * CSS shows the one that matches the site theme, so the manual theme choice applies too.
  */
 export function phone(name, { eager = false, cls = '', sizes = '(max-width: 600px) 68vw, 300px' } = {}) {
-  if (!config.showScreenshots) return '';
   const shot = shots[name];
   if (!shot) throw new Error(`Unknown screenshot: ${name}`);
   const img = (theme) => {
-    const base = `/images/app-screenshots/${name}-${theme}`;
+    const base = `/images/screens/${name}-${theme}`;
     return `<picture class="shot shot-${theme}">
-<source type="image/avif" srcset="${base}-480.avif 480w, ${base}-900.avif 900w" sizes="${sizes}">
 <img src="${base}-480.jpg" srcset="${base}-480.jpg 480w, ${base}-900.jpg 900w" sizes="${sizes}" width="900" height="1957" alt="${shot}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">
 </picture>`;
   };
   return `<div class="phone ${cls}">${img('light')}${img('dark')}</div>`;
 }
+
+export const featureCards = (items, { level = 3, cls = '' } = {}) => `<ul class="cards ${cls}">${items.map(([name, title, text]) =>
+  `<li class="card reveal"><span class="chip-icon">${icon(name)}</span><h${level}>${title}</h${level}><p>${text}</p></li>`).join('')}</ul>`;
+
+/** A drawing of craving help, not a screen capture. Lists only what a release build offers. */
+export const cravingVisual = () => `<figure class="craving">
+<div class="craving-timer"><strong>5:00</strong><span>Five-minute timer</span></div>
+<p class="craving-alt">or start without a timer</p>
+<ul>${['Bubbles', 'Match pairs', 'Hold on', 'Calm screen'].map((g) => `<li>${g}</li>`).join('')}</ul>
+<figcaption>Illustration of craving help</figcaption>
+</figure>`;
+
+/** A summary card for features that have no screen capture. */
+export const artCard = (name, title, rows) => `<div class="art-card"><span class="chip-icon">${icon(name)}</span><p class="art-title">${title}</p><ul>${rows.map((r) => `<li>${r}</li>`).join('')}</ul></div>`;
 
 export const sectionHead = (eyebrow, title, text = '', { level = 2, center = true } = {}) =>
   `<div class="section-head${center ? ' center' : ''}">
@@ -75,7 +108,7 @@ ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}<h${level}>${title}</h${lev
 
 /** Alternating image and text row. */
 export function featureRow({ id = '', eyebrow, title, text, points = [], shot = null, art = '', tags = '', flip = false, level = 2 }) {
-  const media = (shot && phone(shot)) || art;
+  const media = shot ? phone(shot) : art;
   return `<section class="row${flip ? ' row-flip' : ''}${media ? '' : ' row-text'}"${id ? ` id="${id}"` : ''}>
 <div class="wrap row-grid">
 <div class="row-copy reveal">
@@ -136,7 +169,7 @@ ${config.programAvailable ? '' : '<p class="notice">Not available to buy yet. Th
 }
 
 export const finalCta = () => `<section class="cta"><div class="wrap cta-inner reveal">
-${sprout('sprout sprout-lg')}
+${mark('mark mark-lg')}
 <h2>Start with one small step.</h2>
 <p class="lede">${config.appStoreUrl ? 'Make a plan that fits your goal.' : 'Reset is being prepared for its first release, on iPhone in the United States.'}</p>
 <div class="actions center">${storeCta()}${button('/how-it-works/', 'See how it works')}</div>

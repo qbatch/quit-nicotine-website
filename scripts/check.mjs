@@ -60,7 +60,7 @@ const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 25
 const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
 const TEXT = [['text', 'bg'], ['text', 'surface'], ['text', 'surface-2'], ['text', 'soft'], ['text', 'clay-soft'],
   ['text-2', 'bg'], ['text-2', 'surface'], ['text-2', 'surface-2'], ['text-2', 'soft'],
-  ['primary', 'bg'], ['primary', 'surface'], ['primary', 'surface-2'], ['primary', 'soft'], ['on-primary', 'primary'],
+  ['primary', 'bg'], ['primary', 'surface'], ['primary', 'surface-2'], ['primary', 'soft'], ['on-primary', 'primary'], ['on-sun', 'sun'], ['text-2', 'clay-soft'], ['on-sos', 'sos'],
   ['on-primary', 'primary-hover'], ['band-text', 'band'], ['band-text-2', 'band']];
 const UI = [['control', 'bg'], ['primary', 'bg'], ['clay', 'bg']];
 const lowest = [];

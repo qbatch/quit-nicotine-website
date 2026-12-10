@@ -1,27 +1,14 @@
 import config from '../../site.config.mjs';
-import { storeCta, button, icon, phone, featureRow, sectionHead, pricingCards, finalCta, sprout, freeTag } from '../components.mjs';
+import { storeCta, button, icon, phone, featureCards, cravingVisual, productStrip, sectionHead, pricingCards, finalCta, freeTag } from '../components.mjs';
 
 const TRUST = [['offline', 'Works offline'], ['account', 'No account required'], ['ads', 'No ads'], ['tracking', 'No tracking']];
 
-const GALLERY = [
-  ['today-cutdown', 'Home'], ['plan', 'Plan'], ['insights', 'Progress'], ['craving-timer', 'Craving help'],
-  ['check-in', 'Check-in'], ['history', 'History'], ['profile', 'Settings'],
+const TABS = [
+  ['home', 'Home', 'Today’s counts against your limits, your daily check-in and the week at a glance.'],
+  ['log', 'Log', 'One large button for each use. Add an amount or time, or undo the last entry.'],
+  ['progress', 'Progress', 'Charts built only from what you record, with a table view.'],
+  ['plan', 'Plan', 'Your quit day, your step-down path and a goal for each product.'],
 ];
-
-const heroVisual = config.showScreenshots
-  ? `<div class="hero-visual">
-<div class="arch" aria-hidden="true">${sprout('sprout arch-sprout')}</div>
-${phone('today-quit', { cls: 'phone-back' })}
-${phone('today-cutdown', { cls: 'phone-front' })}
-</div>`
-  : `<div class="hero-visual hero-mark" aria-hidden="true"><div class="arch"></div>${sprout('sprout hero-sprout')}</div>`;
-
-const gallery = !config.showScreenshots ? '' : `<section class="gallery-section" aria-labelledby="gallery-title">
-<div class="wrap"><div class="section-head center"><p class="eyebrow">Inside Reset</p><h2 id="gallery-title">Screens from the app</h2><p class="lede">Captured on an iPhone simulator with made-up sample records.</p></div></div>
-<div class="gallery" tabindex="0" role="region" aria-label="App screenshots, scrolls sideways">
-<ul>${GALLERY.map(([s, l]) => `<li><figure>${phone(s, { sizes: '(max-width: 600px) 60vw, 250px' })}<figcaption>${l}</figcaption></figure></li>`).join('')}</ul>
-</div>
-</section>`;
 
 export default {
   path: '/',
@@ -37,60 +24,58 @@ export default {
 <div class="actions">${storeCta()}${button('#explore', 'Explore the app')}</div>
 <p class="fine">For adults 18 and over · iOS 17 or later${config.appStoreUrl ? '' : ' · First release planned for the United States, in English'}</p>
 </div>
-${heroVisual}
+<div class="hero-visual">
+${phone('log', { cls: 'phone-back', eager: true })}
+${phone('home', { cls: 'phone-front', eager: true })}
+</div>
 </div>
 <div class="wrap">
-<ul class="trust">${TRUST.map(([i, l]) => `<li>${icon(i)}<span>${l}</span></li>`).join('')}</ul>
+<ul class="trust">${TRUST.map(([i, l]) => `<li><span class="chip-icon">${icon(i)}</span><span>${l}</span></li>`).join('')}</ul>
 </div>
 </section>
 
-<div id="explore">
-<div class="wrap intro">${sectionHead('Explore the app', 'Small steps, kept simple', 'For people who vape, use pods or nicotine pouches, or smoke cigarettes or shisha.')}</div>
-${featureRow({
-  eyebrow: 'Your daily record', title: 'See where today stands', shot: 'today-cutdown',
-  text: 'Log each use in a tap and see how today compares with your plan.',
-  points: ['Undo a mistake, or add an earlier entry', 'Check in with optional mood, urge and trigger notes', 'An optional daily reminder, off until you turn it on'],
-})}
-${featureRow({
-  flip: true, eyebrow: 'A plan that fits your goal', title: 'Quit completely, or cut down', shot: 'setup-goal',
-  text: 'Choose a quit date, set a daily target for each product, or step down week by week. You can change your goal later; earlier history is kept.',
-  points: ['A few short setup questions', 'Typical daily use and spending are optional', 'Add a note about why it matters to you'],
-})}
-${featureRow({
-  eyebrow: 'Understand your patterns', title: 'Your own records, made readable', shot: 'insights',
-  text: 'A calendar, charts, milestones and an estimate of savings, built only from what you record.',
-  points: ['Days you have not recorded stay unknown, not zero', 'Savings come from your own baseline and spending', 'No health predictions or success scores'],
-})}
-${featureRow({
-  flip: true, eyebrow: 'Beyond the app', title: 'On your wrist and Lock Screen', shot: null,
-  text: 'Record and reach craving help without hunting for the app.',
-  points: ['Apple Watch app (watchOS 10 or later)', 'Home Screen and Lock Screen widgets', 'Control Center control on iOS 18 or later, and a shortcut for the Action Button'],
-})}
+<section class="section" id="explore">
+<div class="wrap">
+${sectionHead('Explore the app', 'Small steps, kept simple', 'Four tabs, each with one clear job. Screens show made-up sample records.')}
+<ul class="tabs">${TABS.map(([shot, title, text]) => `<li class="reveal"><h3>${title}</h3><p>${text}</p>${phone(shot, { sizes: '(max-width: 600px) 68vw, 240px' })}</li>`).join('')}</ul>
 </div>
+</section>
 
-<section class="band">
-<div class="wrap row-grid${config.showScreenshots ? '' : ' row-solo'}">
+<section class="section tint">
+<div class="wrap">
+${sectionHead('Made for what you use', 'Choose one product or several', 'Reset keeps a separate count and goal for each.')}
+${productStrip()}
+</div>
+</section>
+
+<section class="band-wrap">
+<div class="wrap">
+<div class="band">
 <div class="row-copy reveal">
 <p class="eyebrow">Support when cravings arise</p>
 <h2>Help for the next five minutes</h2>
 <p class="tags">${freeTag()}</p>
-<p class="lede">Open craving help from the app, a widget or a Home Screen quick action. Start a five-minute timer or a session without one, play a short game, or message someone you trust.</p>
-${config.guidedExercisesAvailable
-  ? '<p>Breathing, grounding and distraction exercises are included.</p>'
-  : '<p>Guided breathing, grounding and distraction exercises are being prepared. They will be added after content review.</p>'}
-<p>No purchase screen appears in craving help.</p>
+<p class="lede">Open craving help from Home, a widget or a Home Screen quick action. Start a five-minute timer or a session without one, play a short game, or message someone you trust.</p>
+<p>${config.guidedExercisesAvailable ? 'Breathing, grounding and distraction exercises are included.' : 'Guided breathing, grounding and distraction exercises are being prepared. They will be added after content review.'} No purchase screen appears in craving help.</p>
 </div>
-${config.showScreenshots ? `<div class="row-media reveal"><div class="pair">${phone('craving-help')}${phone('craving-timer', { cls: 'phone-low' })}</div></div>` : ''}
+<div class="reveal">${cravingVisual()}</div>
+</div>
 </div>
 </section>
 
-${featureRow({
-  eyebrow: 'Reflect and move forward', title: 'A slip is information, not a restart', shot: 'slip-saved',
-  text: 'Record a slip without losing your history. Earlier confirmed days and your best run are kept.',
-  points: ['Recording a slip is free', 'Go straight back to your plan'],
-})}
-
-${gallery}
+<section class="section">
+<div class="wrap">
+${sectionHead('Beyond the four tabs', 'There when you need it')}
+${featureCards([
+  ['watch', 'Apple Watch', 'Log a use and run a craving timer from your wrist, with watchOS 10 or later.'],
+  ['widget', 'Widgets and controls', 'Home and Lock Screen widgets, a Control Center control on iOS 18 or later, and an Action Button shortcut.'],
+  ['check', 'Daily check-ins', 'Confirm a use-free day, with optional mood, urge and trigger notes.'],
+  ['flag', 'Slips are information', 'Record a slip without losing your history. Your earlier confirmed days and best run are kept.'],
+  ['lock', 'App lock', 'Optional Face ID, Touch ID or passcode lock.'],
+  ['file', 'Export and restore', 'Save a readable copy of your records, and restore from it.'],
+])}
+</div>
+</section>
 
 <section class="section tint">
 <div class="wrap">
@@ -104,8 +89,8 @@ ${sectionHead('How it works', 'Three steps to begin')}
 </div>
 </section>
 
-<section class="section privacy">
-<div class="wrap row-grid${config.showScreenshots ? '' : ' row-solo'}">
+<section class="section">
+<div class="wrap row-grid">
 <div class="row-copy reveal">
 <p class="eyebrow">Privacy</p>
 <h2>Your progress is personal. Your data should be too.</h2>
@@ -113,12 +98,11 @@ ${sectionHead('How it works', 'Three steps to begin')}
 <ul class="leaf-list">
 <li>Records are excluded from device backups, so keep your own export if you want a copy</li>
 <li>Export your records, and restore them from that file</li>
-<li>Lock the app with Face ID, Touch ID or your passcode if you wish</li>
 <li>Erase everything from inside the app</li>
 </ul>
 <div class="actions">${button('/privacy-policy/', 'Read the privacy policy')}</div>
 </div>
-${config.showScreenshots ? `<div class="row-media reveal"><div class="stage">${phone('privacy-data')}</div></div>` : ''}
+<div class="row-media reveal"><div class="stage">${phone('welcome')}</div></div>
 </div>
 </section>
 

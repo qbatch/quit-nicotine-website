@@ -1,7 +1,7 @@
 // Written from the iOS source on 2026-12-10 (see docs/PRIVACY_VERIFICATION.md).
 // Re-check whenever the app changes how it handles data.
 import config from '../../site.config.mjs';
-import { pageHero, draftNotice } from '../components.mjs';
+import { pageHero, draftNotice, icon } from '../components.mjs';
 
 const provider = config.legalName ? ` Reset is provided by ${config.legalName}.` : '';
 const contact = config.supportEmail
@@ -54,6 +54,7 @@ export default {
   noindex: !config.legalApproved,
   body: `
 ${pageHero('Legal', 'Privacy Policy', 'Plain language about what stays on your devices and what does not.')}
+<ul class="wrap facts">${[['account', 'No account'], ['phone', 'Records stay on your devices'], ['tracking', 'No ads, analytics or tracking']].map(([i, t]) => `<li><span class="chip-icon">${icon(i)}</span>${t}</li>`).join('')}</ul>
 <div class="wrap legal">
 <aside class="toc"><nav aria-label="Policy sections"><h2>Contents</h2><ol>${SECTIONS.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav></aside>
 <article class="prose">

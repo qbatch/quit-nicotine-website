@@ -1,24 +1,12 @@
-// Screenshot names and their alt text. Files are produced by scripts/optimize-screenshots.sh.
+// Screen names and alt text. Files are in public/images/screens/, captured on 10 December 2026
+// from a Debug simulator build of the iOS working tree with its synthetic gallery records.
+// Craving help is drawn in HTML instead: Debug shows exercises that a release build hides.
 export const shots = {
-  welcome: 'Reset welcome screen with the Sprout mark, a country picker and an adult age confirmation',
-  'setup-products': 'Reset setup step 1: choosing vaping and nicotine pouches',
-  'setup-goal': 'Reset setup step 2: choosing to quit completely or cut down',
-  'setup-typical-day': 'Reset setup: optional typical daily use and spending fields',
-  'today-cutdown': 'Reset Today screen for a cut-down plan, showing today’s count against a target and quick log buttons',
-  'today-quit': 'Reset Today screen for a quit plan, showing time since the quit date and use-free days',
-  'today-toast': 'Reset confirming a quick log, with Undo and Add cost buttons',
-  plan: 'Reset My Plan screen showing daily targets, baselines and spending',
-  insights: 'Reset Insights screen showing estimated savings and the last seven days',
-  'insights-quit': 'Reset Insights screen for a quit plan, showing estimated savings',
-  'insights-money': 'Reset Insights screen showing money totals and a spending chart',
-  'insights-charts': 'Reset Insights screen showing daily use charts',
-  history: 'Reset History screen listing logged entries',
-  'log-entry': 'Reset form for adding an earlier entry with time, amount and cost',
-  'check-in': 'Reset daily check-in form',
-  'slip-record': 'Reset form for recording a slip',
-  'slip-saved': 'Reset confirming a saved slip and explaining that history is kept',
-  'craving-help': 'Reset Craving help screen with options to start a timed or untimed session',
-  'craving-timer': 'Reset craving session with a five-minute countdown and an End session button',
-  profile: 'Reset Profile screen with appearance, goal and widget settings',
-  'privacy-data': 'Reset Privacy and data screen with export and erase options',
+  welcome: 'Reset welcome screen: the loop mark, “A fresh start, at your pace”, a country picker and an adult age confirmation',
+  setup: 'Reset setup asking “What do you use?” with vape, cigarettes, nicotine pouches, pod and sheesha',
+  home: 'Reset Home screen with today’s counts against each limit, plus and minus buttons, daily check-in and a weekly chart',
+  log: 'Reset Log screen with the count for one product, a large log button and other amounts',
+  progress: 'Reset Progress screen with a chart of puffs per day against the daily limit',
+  plan: 'Reset My Plan screen with the quit day, a step-down path and goals for each product',
+  checkin: 'Reset daily check-in with Not sure, Use-free and Used choices for each product',
 };

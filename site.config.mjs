@@ -20,9 +20,6 @@ export default {
   // US storefront price of the one-time purchase (iOS repository ADR-017).
   priceUSD: '24.99',
 
-  // The app's design is changing. Keep off until new captures of the shipping build exist.
-  showScreenshots: false,
-
   // Flip only when reviewed content actually ships in a Release build
   // (iOS repository ADR-027 and ADR-028).
   guidedExercisesAvailable: false,

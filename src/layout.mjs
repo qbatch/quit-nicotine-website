@@ -1,5 +1,5 @@
 import config from '../site.config.mjs';
-import { NAV, FOOTER, sprout, icon, storeCta } from './components.mjs';
+import { NAV, FOOTER, mark, icon, storeCta } from './components.mjs';
 
 const abs = (path) => (config.siteUrl ? config.siteUrl.replace(/\/$/, '') + path : null);
 
@@ -14,7 +14,7 @@ ${[['system', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) =>
 const navLinks = (path) => NAV.map(([href, label]) =>
   `<li><a href="${href}"${href === path ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
 
-const brand = () => `<a class="brand" href="/">${sprout()}<span>Reset</span></a>`;
+const brand = () => `<a class="brand" href="/">${mark()}<span>Reset</span></a>`;
 
 export function layout(page) {
   const { path, title, description, body, noindex = false } = page;
@@ -50,7 +50,7 @@ ${url ? `<link rel="canonical" href="${url}">\n<meta property="og:url" content="
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F7F6F0">
+<meta name="theme-color" content="#FFFEFA">
 <link rel="icon" href="/images/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/images/brand/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/images/brand/icon-180.png">
@@ -85,7 +85,7 @@ ${body}
 <div class="wrap footer-grid">
 <div class="footer-about">
 ${brand()}
-<p>An iPhone app for adults who want to quit or cut down on vaping, pods, nicotine pouches, cigarettes or shisha.</p>
+<p>An iPhone app for adults who want to quit or cut down on vaping, pods, nicotine pouches, cigarettes or sheesha.</p>
 ${storeCta()}
 </div>
 ${FOOTER.map(([heading, links]) => `<nav aria-label="${heading}"><h2>${heading}</h2><ul>${links.map(([h, l]) =>

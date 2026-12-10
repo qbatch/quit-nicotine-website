@@ -35,7 +35,6 @@ System, Light and Dark. A manual choice is stored in `localStorage` as `reset-th
 
 | Value | Effect when set |
 |---|---|
-| `showScreenshots` | Off while the app design is changing: no captures are shown or shipped. Turn on only after retaking them from the shipping build |
 | `appStoreUrl` | Every "Coming soon" label becomes a "Download on the App Store" link. Apple's official badge may be used instead, following Apple's marketing guidelines |
 | `siteUrl` | Canonical URLs, absolute Open Graph URLs, `sitemap.xml` and its robots.txt line |
 | `supportEmail` | Shown on Support and in the privacy policy. Set `AppLinks.supportEmail` in the iOS app to the same address |
@@ -47,29 +46,11 @@ System, Light and Dark. A manual choice is stored in `localStorage` as `reset-th
 
 After flipping a switch, read every page: some copy and the screenshots also need updating. Wording that assumes no release is also in `src/pages/faq.mjs` and `src/layout.mjs`.
 
-## App screenshots
+## App screens
 
-Originals: `assets-source/app-screenshots/` (1206×2622, iPhone 17 Pro simulator, iOS 26.5). Web copies: `public/images/app-screenshots/`.
+`public/images/screens/` holds the screens the pages show, in light and dark, at 480 and 900 px (JPEG; `sips` AVIF output came out blank at 480 px, so none is used). They were captured on 2026-12-10 from a Debug simulator build (iPhone 17, iOS 26.5) of the iOS working tree, launched with `-uitest -uitest-gallery`, which seeds made-up records. Names and alt text are in `src/shots.mjs`.
 
-They were captured on 2026-12-04 from the iOS repository's working tree (branch `06-sprout-redesign-pakistan`, head `d6e40cb`) using a **temporary copy**, so the app repository was not changed. The copy differed in three ways:
-
-1. `scripts/bundle_content.py` dropped unreviewed content in Debug too, so screens match what a Release build ships.
-2. A Debug-only launch argument seeded made-up records through the app's own commands.
-3. A temporary UI test walked the screens in both appearances.
-
-The interface itself was not edited. Every record shown is synthetic. The store listing screenshots already in the iOS repository were not used because they predate the current design.
-
-To update: capture new 1206×2622 PNGs named `<name>-light.png` and `<name>-dark.png`, put them in `assets-source/app-screenshots/`, then run:
-
-```bash
-scripts/optimize-screenshots.sh
-```
-
-```bash
-swift scripts/make-promo-images.swift
-```
-
-`assets-source/app-store-promo/` holds draft App Store images (1320×2868). They have not been submitted; check Apple's current specification and the claims in each caption first.
+Craving help is drawn in HTML, not captured: Debug builds show guided exercises that a release build hides. Brand icons come from the app's `AppIcon` and the SproutMark (Fresh Loop) geometry. The older folders `assets-source/` and `public/images/app-screenshots/` show an earlier design and are not shipped.
 
 ## Privacy policy
 
@@ -87,5 +68,5 @@ Written from the iOS source; the terms page relies on Apple’s standard licence
 - Create the US $24.99 non-consumable in App Store Connect and test it in sandbox.
 - Test the widget and Quick log shortcut on a physical iPhone; the site mentions them.
 - Decide on countries. The site mentions only a planned United States release.
-- Retake screenshots from the release build, redraw `public/images/brand/og.png`, then set `showScreenshots`.
+- Retake `public/images/screens/` from the release build (see `src/shots.mjs`) and draw a wide social image.
 - Check that the App Store privacy answers match the policy.

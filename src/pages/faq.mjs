@@ -5,7 +5,7 @@ const unsold = config.programAvailable ? '' : ' The paid program is not on sale 
 
 export const START_FAQ = [
   ['What is Reset?', '<p>Reset Nicotine, shown as “Reset” on your iPhone, helps adults work towards quitting or cutting down on nicotine, with a personal plan, quick logging, progress tracking and craving support.</p>'],
-  ['Who is Reset designed for?', '<p>Adults aged 18 or older who vape, use pods or nicotine pouches, or smoke cigarettes or shisha. Reset gives no medical advice, diagnosis or treatment.</p>'],
+  ['Who is Reset designed for?', '<p>Adults aged 18 or older who vape, use pods or nicotine pouches, or smoke cigarettes or sheesha. Reset gives no medical advice, diagnosis or treatment.</p>'],
   ['Can I choose to cut down instead of quit?', '<p>Yes. Set a daily target for each product, or choose a quit date. You can change this later; changes start the next day.</p>'],
   ['Do I have to enter my spending or usage amount?', '<p>No. Typical daily use and spending are optional. Savings estimates need a daily spend, so they stay unavailable without one.</p>'],
   ['Is Reset available now?', config.appStoreUrl ? `<p>Yes, on the <a href="${config.appStoreUrl}" rel="noopener">App Store</a>.</p>` : '<p>Not yet. The first release is planned for iPhone (iOS 17 or later) in the United States, in English. No date has been announced.</p>'],

@@ -21,7 +21,7 @@ const pages = [home, features, how, pricing, privacy, support, faq, terms, notFo
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 await cp(join(root, 'public'), dist, { recursive: true, filter: (src) => !src.endsWith('.DS_Store')
-  && (config.showScreenshots || !/app-screenshots|brand[\\/]og\.png/.test(src)) });
+  && !/app-screenshots|brand[\\/]og\.png/.test(src) });
 for (const file of ['styles.css', 'main.js']) await cp(join(root, 'src/assets', file), join(dist, file));
 
 // Links are written root-relative; prefix the folder when siteUrl has one (project Pages sites).
