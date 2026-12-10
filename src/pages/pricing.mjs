@@ -6,8 +6,8 @@ const row = (name, free) => `<tr><th scope="row">${name}</th><td>${free ? 'Inclu
 
 export default {
   path: '/pricing/',
-  title: 'Pricing — Reset for iPhone',
-  description: `Reset is free to start. A one-time US $${config.priceUSD} purchase, with no subscription, is planned for deeper insights, the slip debrief and a guided daily program.`,
+  title: 'Pricing — Reset Nicotine',
+  description: `Reset is free to start. A one-time US $${config.priceUSD} purchase, with no subscription, is planned for trigger summaries, the slip debrief and a guided daily program.`,
   body: `
 ${pageHero('Pricing', 'Start free. Get more insight when you’re ready.', 'You can keep using the free app without paying. Craving support is always free.')}
 <section class="section flush"><div class="wrap"><h2 class="visually-hidden">Plans</h2>${pricingCards()}</div></section>

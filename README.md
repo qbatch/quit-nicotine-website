@@ -35,6 +35,7 @@ System, Light and Dark. A manual choice is stored in `localStorage` as `reset-th
 
 | Value | Effect when set |
 |---|---|
+| `showScreenshots` | Off while the app design is changing: no captures are shown or shipped. Turn on only after retaking them from the shipping build |
 | `appStoreUrl` | Every "Coming soon" label becomes a "Download on the App Store" link. Apple's official badge may be used instead, following Apple's marketing guidelines |
 | `siteUrl` | Canonical URLs, absolute Open Graph URLs, `sitemap.xml` and its robots.txt line |
 | `supportEmail` | Shown on Support and in the privacy policy. Set `AppLinks.supportEmail` in the iOS app to the same address |
@@ -72,7 +73,7 @@ swift scripts/make-promo-images.swift
 
 ## Privacy policy
 
-Written from the iOS source; evidence and limits are in [docs/PRIVACY_VERIFICATION.md](docs/PRIVACY_VERIFICATION.md).
+Written from the iOS source; the terms page relies on Apple’s standard licence. Evidence and limits are in [docs/PRIVACY_VERIFICATION.md](docs/PRIVACY_VERIFICATION.md).
 
 ## Required before public launch
 
@@ -80,11 +81,11 @@ Written from the iOS source; evidence and limits are in [docs/PRIVACY_VERIFICATI
 - Domain: set `siteUrl`; confirm the host and its log retention in the privacy policy.
 - Support email (site and app).
 - Legal owner name; privacy policy effective date; legal and privacy review.
-- Terms of Use: no approved legal text exists. Resolve every "Needs legal review" item.
+- Terms: legal review, including whether Apple’s standard licence is enough. Then set `legalApproved` and `effectiveDate`.
 - Confirm the product name (the iOS project calls "Reset" a working name) and trademark availability.
 - Qualified content review in the iOS project. Until then there are no guided exercises, support contacts or paid program, and an App Store submission has known review risks (`store/app-store.md` in the iOS repository).
 - Create the US $24.99 non-consumable in App Store Connect and test it in sandbox.
 - Test the widget and Quick log shortcut on a physical iPhone; the site mentions them.
 - Decide on countries. The site mentions only a planned United States release.
-- Retake screenshots from the release build.
+- Retake screenshots from the release build, redraw `public/images/brand/og.png`, then set `showScreenshots`.
 - Check that the App Store privacy answers match the policy.

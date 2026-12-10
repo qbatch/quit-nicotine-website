@@ -19,11 +19,12 @@ const brand = () => `<a class="brand" href="/">${sprout()}<span>Reset</span></a>
 export function layout(page) {
   const { path, title, description, body, noindex = false } = page;
   const url = abs(path);
-  const image = abs('/images/brand/og.png');
+  const image = abs('/images/brand/icon-512.png');
   const structured = path === '/' ? {
     '@context': 'https://schema.org',
     '@type': 'MobileApplication',
-    name: 'Reset',
+    name: 'Reset Nicotine',
+    alternateName: 'Reset',
     description,
     operatingSystem: 'iOS 17 or later',
     applicationCategory: 'HealthApplication',
@@ -41,13 +42,13 @@ export function layout(page) {
 ${noindex ? '<meta name="robots" content="noindex">' : ''}
 ${url ? `<link rel="canonical" href="${url}">\n<meta property="og:url" content="${url}">` : ''}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Reset">
+<meta property="og:site_name" content="Reset Nicotine">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
-<meta property="og:image" content="${image ?? '/images/brand/og.png'}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${image ?? '/images/brand/icon-512.png'}">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F7F6F0">
 <link rel="icon" href="/images/brand/favicon.svg" type="image/svg+xml">
@@ -70,7 +71,7 @@ ${themeControl()}
 <details class="menu">
 <summary aria-label="Menu">${icon('menu')}</summary>
 <nav class="menu-panel" aria-label="Mobile">
-<ul>${navLinks(path)}<li><a href="/faq/"${path === '/faq/' ? ' aria-current="page"' : ''}>FAQ</a></li><li><a href="/privacy-policy/"${path === '/privacy-policy/' ? ' aria-current="page"' : ''}>Privacy Policy</a></li></ul>
+<ul>${navLinks(path)}<li><a href="/faq/"${path === '/faq/' ? ' aria-current="page"' : ''}>FAQ</a></li><li><a href="/privacy-policy/"${path === '/privacy-policy/' ? ' aria-current="page"' : ''}>Privacy Policy</a></li><li><a href="/terms/"${path === '/terms/' ? ' aria-current="page"' : ''}>Terms and Conditions</a></li></ul>
 ${storeCta()}
 </nav>
 </details>
@@ -84,7 +85,7 @@ ${body}
 <div class="wrap footer-grid">
 <div class="footer-about">
 ${brand()}
-<p>An iPhone app for adults who want to quit or cut down on vaping, nicotine pouches or cigarettes.</p>
+<p>An iPhone app for adults who want to quit or cut down on vaping, pods, nicotine pouches, cigarettes or shisha.</p>
 ${storeCta()}
 </div>
 ${FOOTER.map(([heading, links]) => `<nav aria-label="${heading}"><h2>${heading}</h2><ul>${links.map(([h, l]) =>

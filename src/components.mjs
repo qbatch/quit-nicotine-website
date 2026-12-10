@@ -13,7 +13,7 @@ export const NAV = [
 export const FOOTER = [
   ['Product', [['/', 'Home'], ['/features/', 'Features'], ['/how-it-works/', 'How It Works'], ['/pricing/', 'Pricing']]],
   ['Help', [['/support/', 'Support'], ['/faq/', 'FAQ']]],
-  ['Legal', [['/privacy-policy/', 'Privacy Policy'], ['/terms/', 'Terms of Use (draft)']]],
+  ['Legal', [['/privacy-policy/', 'Privacy Policy'], ['/terms/', 'Terms and Conditions']]],
 ];
 
 /** The app's own mark; geometry matches scripts/make_app_icon.swift in the iOS repository. */
@@ -55,6 +55,7 @@ export const paidTag = () => tag('paid', config.programAvailable ? 'Paid' : 'Pai
  * CSS shows the one that matches the site theme, so the manual theme choice applies too.
  */
 export function phone(name, { eager = false, cls = '', sizes = '(max-width: 600px) 68vw, 300px' } = {}) {
+  if (!config.showScreenshots) return '';
   const shot = shots[name];
   if (!shot) throw new Error(`Unknown screenshot: ${name}`);
   const img = (theme) => {
@@ -74,7 +75,7 @@ ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}<h${level}>${title}</h${lev
 
 /** Alternating image and text row. */
 export function featureRow({ id = '', eyebrow, title, text, points = [], shot = null, art = '', tags = '', flip = false, level = 2 }) {
-  const media = shot ? phone(shot) : art;
+  const media = (shot && phone(shot)) || art;
   return `<section class="row${flip ? ' row-flip' : ''}${media ? '' : ' row-text'}"${id ? ` id="${id}"` : ''}>
 <div class="wrap row-grid">
 <div class="row-copy reveal">
@@ -98,19 +99,20 @@ export const faqList = (items) => `<div class="faq">${items.map(([q, a]) =>
 
 export const FREE_FEATURES = () => [
   'Personal quit, cut-down or step-down plan',
-  'Nicotine logging and history',
+  'Nicotine logging, history and charts',
   'Savings estimate, savings goal and milestones',
+  'Widgets and Apple Watch app',
   'Daily check-ins',
   `Craving support${config.guidedExercisesAvailable ? '' : ': timed or untimed session and short games'}`,
   'Slip recording',
   `Support contacts${config.supportResourcesAvailable ? '' : ' (list awaiting review)'}`,
-  'Data export and deletion',
+  'Data export, restore and deletion',
 ];
 
 export const PAID_FEATURES = [
-  ['Deeper insights', 'Summaries of the triggers you tag, and a note when one product goes down as another goes up.'],
+  ['Trigger summaries', 'Summaries of the triggers you tag, and a note when one product goes down as another goes up.'],
   ['Slip debrief', 'A short reflection with a saved “if … then I will …” action plan.'],
-  ['Guided daily program', 'A 90-day program, with a one-time 30-day extension if you record a slip during it.'],
+  ['Guided daily program', 'A 90-day program, with one free 30-day extension if you record a slip during it.'],
 ];
 
 export function pricingCards({ level = 3 } = {}) {
@@ -141,4 +143,4 @@ ${sprout('sprout sprout-lg')}
 </div></section>`;
 
 export const draftNotice = (what) => config.legalApproved ? '' :
-  `<p class="notice notice-draft"><strong>Draft, not yet in effect.</strong> This ${what} has not had legal review. The owner’s legal name, a contact address and an effective date are still to be added before publication.</p>`;
+  `<p class="notice notice-draft"><strong>Pre-release version.</strong> This ${what} has not yet had legal review and may change before Reset is released.</p>`;

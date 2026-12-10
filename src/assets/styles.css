@@ -259,7 +259,7 @@ tbody th { font-weight: 500; }
 .legal { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 3.5rem; align-items: start; padding-bottom: 5rem; }
 .toc { position: sticky; top: 92px; max-height: calc(100vh - 110px); overflow: auto; }
 .toc h2 { font-size: 1.1rem; }
-.toc ol { margin: 0; padding-left: 1.3rem; font-size: .92rem; }
+.toc ol { margin: 0; padding-left: 1.9rem; font-size: .92rem; }
 .toc a { display: inline-block; padding: .3rem 0; color: var(--text-2); }
 .prose { max-width: 720px; }
 .prose.narrow { max-width: 780px; padding-bottom: 5rem; }
@@ -316,3 +316,11 @@ tbody th { font-weight: 500; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Layouts used while screenshots are off (site.config.mjs). */
+.row-text .row-grid, .row-grid.row-solo { grid-template-columns: minmax(0, 46rem); justify-content: center; }
+.row.row-text { padding-block: clamp(1.75rem, 4vw, 2.75rem); }
+.hero-mark { align-items: center; min-height: 420px; }
+.hero-sprout { position: relative; width: min(220px, 50%); height: auto; aspect-ratio: 1; }
+.journey-step.journey-solo { grid-template-columns: minmax(0, 46rem); justify-content: center; }
+@media (max-width: 900px) { .hero-mark { min-height: 280px; } }

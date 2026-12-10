@@ -1,21 +1,22 @@
-# Privacy claims: source check, 2026-12-04
+# Privacy claims: source check, 2026-12-10
 
-Static reading of the iOS working tree (head `d6e40cb`). No network traffic capture, device test or legal review was done.
+Static reading of the iOS working tree (`implement/adr-049-redesign`, head `78681bc` plus uncommitted changes). No network traffic capture, device test or legal review was done.
 
 | Claim | Evidence in the iOS repository |
 |---|---|
-| No networking, third-party libraries, analytics, ads or crash SDK | Imports in `Reset/` and `ResetWidgets/` are only SwiftUI, Foundation, UIKit, Charts, StoreKit, SQLite3, WidgetKit, AppIntents, UserNotifications. No `URLSession`; `project.yml` lists no packages |
+| No networking, third-party libraries, analytics, ads or crash SDK | Imports across app, widget and watch targets are Apple frameworks only; no `URLSession`, `NWConnection` or CloudKit; `project.yml` lists no packages |
 | Only Apple's StoreKit contacts a server | `Reset/App/EntitlementService.swift`; one non-consumable |
-| Only permission is notifications, for one optional daily reminder (checked 2026-12-07, `3888199`) | `DailyReminder` in `Reset/App/AppModel.swift` (local notification, off by default, cancelled on erase); toggle in `Reset/Features/ProfileViews.swift`; no usage-description keys in either `Info.plist` |
-| Outbound actions: Reddit links, progress card, craving message (checked 2026-12-08) | `StoriesView` in `Reset/Features/ProfileViews.swift`; `ShareCardRow` in `Reset/Features/InsightsView.swift`; `ShareLink` in `Reset/Features/SOSView.swift` |
-| Product details, savings goal, skipped purchases, checklist (checked 2026-12-08) | `ProductDetails` and `Preferences` in `Reset/Core/Domain/Models.swift` |
-| Local storage, file protection, no backup | `Reset/Core/Persistence/LocalStore.swift` (App Group, complete protection, excluded from backup). Protection is not verified on a locked physical device |
+| Permissions: notifications (optional) and Face ID (optional app lock) | `DailyReminder` in `Reset/App/AppModel.swift`; `Reset/App/AppLock.swift`; `NSFaceIDUsageDescription` in `Reset/App/Info.plist` |
+| Local storage, file protection, no backup | `Reset/Core/Persistence/LocalStore.swift`. Not verified on a locked physical device |
+| Watch data, watch storage excluded from backup | `Reset/Core/Services/WatchProtocol.swift`, `ResetWatch/WatchModel.swift` |
+| Lock Screen countdown | `Reset/App/CravingActivity.swift` |
 | Fields stored | `Reset/Core/Domain/Models.swift` |
-| Preferences storage | `ThemeChoice` in UserDefaults; `WidgetStatus` in App Group defaults; privacy manifest declares UserDefaults only |
-| Export: readable JSON, no receipts | `Reset/Core/Services/ExportService.swift` |
-| Erase | `PrivacyView` in `Reset/Features/ProfileViews.swift` |
-| Support links open only on tap | `Reset/Features/SupportView.swift` |
+| Export and restore | `Reset/Core/Services/ExportService.swift`, `Reset/Features/RestoreView.swift` |
+| Erase turns off reminder and app lock | `erase()` in `Reset/App/AppModel.swift` |
+| Outbound actions: Reddit, progress card, craving message, support links | `Reset/Features/ProfileViews.swift`, `InsightsView.swift`, `SOSView.swift`, `SupportView.swift` |
 | Under 18: nothing saved | `Reset/Features/OnboardingView.swift` |
-| No support email or policy URL yet | `AppLinks` values are `nil` |
+| No reviewed support entries, exercises or program days | `Reset/Resources/content.json` (0 reviewed) |
+| No support email, policy or website URL in the app | `AppLinks` values are `nil`; terms points to Apple's standard licence |
+| Website hosting | GitHub Pages (`.github/workflows/deploy.yml`) |
 
-Re-check this table when the app changes. The in-app privacy link also needs the published policy URL (`AppLinks.privacyPolicy`).
+Re-check this table when the app changes.
