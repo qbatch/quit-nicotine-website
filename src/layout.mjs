@@ -50,7 +50,7 @@ ${url ? `<link rel="canonical" href="${url}">\n<meta property="og:url" content="
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FFFEFA">
+<meta name="theme-color" content="#F6F2FB">
 <link rel="icon" href="/images/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/images/brand/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/images/brand/icon-180.png">
@@ -85,7 +85,7 @@ ${body}
 <div class="wrap footer-grid">
 <div class="footer-about">
 ${brand()}
-<p>An iPhone app for adults who want to quit or cut down on vaping, pods, nicotine pouches, cigarettes or sheesha.</p>
+<p>An iPhone app for adults who want to quit or cut down on vaping, nicotine pouches, cigarettes or sheesha.</p>
 ${storeCta()}
 </div>
 ${FOOTER.map(([heading, links]) => `<nav aria-label="${heading}"><h2>${heading}</h2><ul>${links.map(([h, l]) =>

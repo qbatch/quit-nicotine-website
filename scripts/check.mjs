@@ -58,11 +58,11 @@ const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 25
   .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
   .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
 const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
-const TEXT = [['text', 'bg'], ['text', 'surface'], ['text', 'surface-2'], ['text', 'soft'], ['text', 'clay-soft'],
+const TEXT = [['text', 'bg'], ['text', 'surface'], ['text', 'surface-2'], ['text', 'soft'], ['text', 'note-soft'],
   ['text-2', 'bg'], ['text-2', 'surface'], ['text-2', 'surface-2'], ['text-2', 'soft'],
-  ['primary', 'bg'], ['primary', 'surface'], ['primary', 'surface-2'], ['primary', 'soft'], ['on-primary', 'primary'], ['on-sun', 'sun'], ['text-2', 'clay-soft'], ['on-sos', 'sos'],
+  ['primary', 'bg'], ['primary', 'surface'], ['primary', 'surface-2'], ['primary', 'soft'], ['on-primary', 'primary'], ['on-accent', 'accent'], ['text-2', 'note-soft'], ['on-sos', 'sos'],
   ['on-primary', 'primary-hover'], ['band-text', 'band'], ['band-text-2', 'band']];
-const UI = [['control', 'bg'], ['primary', 'bg'], ['clay', 'bg']];
+const UI = [['control', 'bg'], ['primary', 'bg'], ['note', 'bg']];
 const lowest = [];
 for (const [theme, selector] of [['light', ':root {'], ['dark', ':root[data-theme="dark"] {']]) {
   const t = block(selector);

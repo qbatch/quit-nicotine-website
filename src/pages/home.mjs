@@ -1,13 +1,13 @@
 import config from '../../site.config.mjs';
-import { storeCta, button, icon, phone, featureCards, cravingVisual, productStrip, sectionHead, pricingCards, finalCta, freeTag } from '../components.mjs';
+import { storeCta, button, icon, phone, featureCards, productStrip, sectionHead, pricingCards, finalCta, freeTag } from '../components.mjs';
 
 const TRUST = [['offline', 'Works offline'], ['account', 'No account required'], ['ads', 'No ads'], ['tracking', 'No tracking']];
 
 const TABS = [
-  ['home', 'Home', 'Today’s counts against your limits, your daily check-in and the week at a glance.'],
-  ['log', 'Log', 'One large button for each use. Add an amount or time, or undo the last entry.'],
-  ['progress', 'Progress', 'Charts built only from what you record, with a table view.'],
-  ['plan', 'Plan', 'Your quit day, your step-down path and a goal for each product.'],
+  ['today', 'Today', 'Your use against your limits, your check-in and craving help.'],
+  ['progress', 'Progress', 'The 90-day program, milestones and your recent activity.'],
+  ['savings', 'Savings', 'A jar that fills as your estimated savings grow.'],
+  ['insights', 'Insights', 'Use day by day, triggers and mood. Part of Reset Pro.'],
 ];
 
 export default {
@@ -22,11 +22,11 @@ export default {
 <h1>A fresh start, <em>at your own pace.</em></h1>
 <p class="lede">Make a plan to quit or cut down, record your use in a tap, see your own progress, and get help through a craving. Your records stay on your iPhone.</p>
 <div class="actions">${storeCta()}${button('#explore', 'Explore the app')}</div>
-<p class="fine">For adults 18 and over · iOS 17 or later${config.appStoreUrl ? '' : ' · First release planned for the United States, in English'}</p>
+<p class="fine">For adults 18 and over · iOS 17 or later${config.appStoreUrl ? '' : ' · First release being prepared'}</p>
 </div>
 <div class="hero-visual">
 ${phone('log', { cls: 'phone-back', eager: true })}
-${phone('home', { cls: 'phone-front', eager: true })}
+${phone('today', { cls: 'phone-front', eager: true })}
 </div>
 </div>
 <div class="wrap">
@@ -36,7 +36,7 @@ ${phone('home', { cls: 'phone-front', eager: true })}
 
 <section class="section" id="explore">
 <div class="wrap">
-${sectionHead('Explore the app', 'Small steps, kept simple', 'Four tabs, each with one clear job. Screens show made-up sample records.')}
+${sectionHead('Explore the app', 'Small steps, kept simple', 'Four tabs and a Log button. Screens show made-up sample records.')}
 <ul class="tabs">${TABS.map(([shot, title, text]) => `<li class="reveal"><h3>${title}</h3><p>${text}</p>${phone(shot, { sizes: '(max-width: 600px) 68vw, 240px' })}</li>`).join('')}</ul>
 </div>
 </section>
@@ -55,22 +55,22 @@ ${productStrip()}
 <p class="eyebrow">Support when cravings arise</p>
 <h2>Help for the next five minutes</h2>
 <p class="tags">${freeTag()}</p>
-<p class="lede">Open craving help from Home, a widget or a Home Screen quick action. Start a five-minute timer or a session without one, play a short game, or message someone you trust.</p>
-<p>${config.guidedExercisesAvailable ? 'Breathing, grounding and distraction exercises are included.' : 'Guided breathing, grounding and distraction exercises are being prepared. They will be added after content review.'} No purchase screen appears in craving help.</p>
+<p class="lede">Open craving help from Today. Start a two-minute timer, breathe at a slow pace or play a short game while the urge fades.</p>
+<p>No purchase screen appears in craving help.</p>
 </div>
-<div class="reveal">${cravingVisual()}</div>
+<div class="reveal row-media">${phone('sos')}</div>
 </div>
 </div>
 </section>
 
 <section class="section">
 <div class="wrap">
-${sectionHead('Beyond the four tabs', 'There when you need it')}
+${sectionHead('Beyond the tabs', 'There when you need it')}
 ${featureCards([
-  ['watch', 'Apple Watch', 'Log a use and run a craving timer from your wrist, with watchOS 10 or later.'],
-  ['widget', 'Widgets and controls', 'Home and Lock Screen widgets, a Control Center control on iOS 18 or later, and an Action Button shortcut.'],
-  ['check', 'Daily check-ins', 'Confirm a use-free day, with optional mood, urge and trigger notes.'],
-  ['flag', 'Slips are information', 'Record a slip without losing your history. Your earlier confirmed days and best run are kept.'],
+  ['flag', '90-day program', 'A short activity each day with a visual roadmap. Reset Pro.'],
+  ['watch', 'Apple Watch', 'Reset on your wrist, with watchOS 10 or later. Reset Pro.'],
+  ['widget', 'Widgets', 'Home Screen and Lock Screen widgets. Reset Pro.'],
+  ['check', 'Daily check-ins', 'Confirm a nicotine-free day, with optional mood, urge and trigger notes.'],
   ['lock', 'App lock', 'Optional Face ID, Touch ID or passcode lock.'],
   ['file', 'Export and restore', 'Save a readable copy of your records, and restore from it.'],
 ])}
@@ -81,7 +81,7 @@ ${featureCards([
 <div class="wrap">
 ${sectionHead('How it works', 'Three steps to begin')}
 <ol class="steps">
-<li class="reveal"><h3>Set up your goal</h3><p>Choose what you use and whether you want to quit or cut down.</p></li>
+<li class="reveal"><h3>Set up your goal</h3><p>Choose what you use and whether you want to quit completely or cut down.</p></li>
 <li class="reveal"><h3>Track your progress</h3><p>Log in a tap, check in each day and look back whenever you like.</p></li>
 <li class="reveal"><h3>Find support when you need it</h3><p>Open craving help and take it one moment at a time.</p></li>
 </ol>
@@ -98,7 +98,7 @@ ${sectionHead('How it works', 'Three steps to begin')}
 <ul class="leaf-list">
 <li>Records are excluded from device backups, so keep your own export if you want a copy</li>
 <li>Export your records, and restore them from that file</li>
-<li>Erase everything from inside the app</li>
+<li>Delete everything from inside the app</li>
 </ul>
 <div class="actions">${button('/privacy-policy/', 'Read the privacy policy')}</div>
 </div>
@@ -108,7 +108,7 @@ ${sectionHead('How it works', 'Three steps to begin')}
 
 <section class="section tint">
 <div class="wrap">
-${sectionHead('Pricing', 'Free to use. One purchase for more.', 'Craving support stays free, and so do logging, history, export and deletion.')}
+${sectionHead('Pricing', 'Free to use. Pro for more.', 'Craving help stays free, and so do logging, history, export and deletion.')}
 ${pricingCards()}
 <div class="actions center">${button('/pricing/', 'Compare free and paid')}</div>
 </div>

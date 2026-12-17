@@ -20,3 +20,7 @@ Static reading of the iOS working tree (`implement/adr-049-redesign`, head `7868
 | Website hosting | GitHub Pages (`.github/workflows/deploy.yml`) |
 
 Re-check this table when the app changes.
+
+## Update 2026-12-17
+
+Spot check of the iOS working tree (`main` at `8f67b60` plus uncommitted changes), static reading only. Changes reflected in the policy: programme reminders, add-only Photos access for achievement cards, subscriptions, language choice, over-target marking. The app no longer shows support contacts, so the support-link and copy claims were removed. No network capture or legal review.

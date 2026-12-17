@@ -24,7 +24,6 @@ export const PRODUCTS = [
   ['vape', 'Vape', '<rect class="f2" x="17" y="4" width="14" height="9" rx="3"/><rect class="f1" x="13" y="13" width="22" height="31" rx="8"/><rect class="f2" x="21" y="21" width="6" height="14" rx="3"/>'],
   ['cigarette', 'Cigarettes', '<g transform="rotate(-38 24 24)"><rect class="f2" x="2" y="19" width="44" height="10" rx="3"/><rect class="f1" x="2" y="19" width="12" height="10" rx="3"/></g>'],
   ['pouch', 'Nicotine pouches', '<circle class="f1" cx="24" cy="24" r="21"/><circle class="s2" cx="24" cy="24" r="14" fill="none" stroke-width="3"/><rect class="f2" x="15" y="20" width="18" height="8" rx="4"/>'],
-  ['pod', 'Pods', '<rect class="f2" x="15" y="4" width="18" height="14" rx="4"/><rect class="f1" x="11" y="18" width="26" height="27" rx="7"/><circle class="f2" cx="24" cy="31" r="4.5"/>'],
   ['sheesha', 'Sheesha', '<rect class="f1" x="16" y="3" width="16" height="6" rx="3"/><rect class="f1" x="21" y="7" width="6" height="22"/><circle class="f1" cx="24" cy="32" r="13"/><rect class="f1" x="15" y="43" width="18" height="4" rx="2"/>'],
 ];
 
@@ -69,7 +68,7 @@ export const button = (href, label) => `<a class="btn btn-secondary" href="${hre
 
 export const tag = (kind, label) => `<span class="tag tag-${kind}">${label}</span>`;
 export const freeTag = () => tag('free', 'Free');
-export const paidTag = () => tag('paid', config.programAvailable ? 'Paid' : 'Paid · not on sale yet');
+export const paidTag = () => tag('paid', 'Pro');
 
 /**
  * A genuine app capture in a plain device frame. Both appearances are in the page and
@@ -89,14 +88,6 @@ export function phone(name, { eager = false, cls = '', sizes = '(max-width: 600p
 
 export const featureCards = (items, { level = 3, cls = '' } = {}) => `<ul class="cards ${cls}">${items.map(([name, title, text]) =>
   `<li class="card reveal"><span class="chip-icon">${icon(name)}</span><h${level}>${title}</h${level}><p>${text}</p></li>`).join('')}</ul>`;
-
-/** A drawing of craving help, not a screen capture. Lists only what a release build offers. */
-export const cravingVisual = () => `<figure class="craving">
-<div class="craving-timer"><strong>5:00</strong><span>Five-minute timer</span></div>
-<p class="craving-alt">or start without a timer</p>
-<ul>${['Bubbles', 'Match pairs', 'Hold on', 'Calm screen'].map((g) => `<li>${g}</li>`).join('')}</ul>
-<figcaption>Illustration of craving help</figcaption>
-</figure>`;
 
 /** A summary card for features that have no screen capture. */
 export const artCard = (name, title, rows) => `<div class="art-card"><span class="chip-icon">${icon(name)}</span><p class="art-title">${title}</p><ul>${rows.map((r) => `<li>${r}</li>`).join('')}</ul></div>`;
@@ -130,39 +121,37 @@ export const pageHero = (eyebrow, title, text) => `<section class="page-hero"><d
 export const faqList = (items) => `<div class="faq">${items.map(([q, a]) =>
   `<details><summary><span>${q}</span></summary><div class="faq-body">${a}</div></details>`).join('')}</div>`;
 
-export const FREE_FEATURES = () => [
-  'Personal quit, cut-down or step-down plan',
-  'Nicotine logging, history and charts',
-  'Savings estimate, savings goal and milestones',
-  'Widgets and Apple Watch app',
+export const FREE_FEATURES = [
+  'Quit Completely or Cut Down plan',
+  'Nicotine logging and History',
+  'Today, Progress and milestone badges',
+  'Savings calculations and the Savings Jar',
   'Daily check-ins',
-  `Craving support${config.guidedExercisesAvailable ? '' : ': timed or untimed session and short games'}`,
-  'Slip recording',
-  `Support contacts${config.supportResourcesAvailable ? '' : ' (list awaiting review)'}`,
+  'Craving help: timer, breathing and short games',
   'Data export, restore and deletion',
 ];
 
-export const PAID_FEATURES = [
-  ['Trigger summaries', 'Summaries of the triggers you tag, and a note when one product goes down as another goes up.'],
-  ['Slip debrief', 'A short reflection with a saved “if … then I will …” action plan.'],
-  ['Guided daily program', 'A 90-day program, with one free 30-day extension if you record a slip during it.'],
+export const PRO_FEATURES = [
+  ['90-day program', 'A short activity each day, weekly check-ins, a visual roadmap, badges and cards.'],
+  ['Insights tab', 'Your use, triggers, mood and hardest time of day.'],
+  ['Widgets', 'Home Screen and Lock Screen widgets.'],
+  ['Apple Watch app', 'Reset on your wrist. Craving help on the watch stays free.'],
 ];
 
 export function pricingCards({ level = 3 } = {}) {
-  const price = config.priceUSD;
   return `<div class="plans">
 <div class="plan">
 <h${level}>Free</h${level}>
-<p class="price"><span>$0</span> to start and to keep using</p>
-<ul class="leaf-list">${FREE_FEATURES().map((f) => `<li>${f}</li>`).join('')}</ul>
+<p class="price"><span>Free</span> to start and to keep using</p>
+<ul class="leaf-list">${FREE_FEATURES.map((f) => `<li>${f}</li>`).join('')}</ul>
 </div>
 <div class="plan plan-paid">
-<h${level}>Reset program</h${level}>
-<p class="price"><span>$${price}</span> USD${config.programAvailable ? '' : ', planned US price'}</p>
-<p class="plan-note"><strong>One-time purchase. No subscription.</strong></p>
-${config.programAvailable ? '' : '<p class="notice">Not available to buy yet. The program is still waiting for content review.</p>'}
+<h${level}>Reset Pro</h${level}>
+<p class="price"><span>Pro</span> monthly, yearly or lifetime</p>
+<p class="plan-note"><strong>The App Store shows the price in your currency before you buy.</strong></p>
+${config.proOnSale ? '' : '<p class="notice">Not available to buy yet. Free features work without it.</p>'}
 <p>Everything in Free, plus:</p>
-<ul class="leaf-list">${PAID_FEATURES.map(([t, d]) => `<li><strong>${t}.</strong> ${d}</li>`).join('')}</ul>
+<ul class="leaf-list">${PRO_FEATURES.map(([t, d]) => `<li><strong>${t}.</strong> ${d}</li>`).join('')}</ul>
 <p class="fine">Bought inside the iPhone app through Apple. Nothing is sold on this website.</p>
 </div>
 </div>`;
@@ -171,7 +160,7 @@ ${config.programAvailable ? '' : '<p class="notice">Not available to buy yet. Th
 export const finalCta = () => `<section class="cta"><div class="wrap cta-inner reveal">
 ${mark('mark mark-lg')}
 <h2>Start with one small step.</h2>
-<p class="lede">${config.appStoreUrl ? 'Make a plan that fits your goal.' : 'Reset is being prepared for its first release, on iPhone in the United States.'}</p>
+<p class="lede">${config.appStoreUrl ? 'Make a plan that fits your goal.' : 'Reset is being prepared for its first release on iPhone.'}</p>
 <div class="actions center">${storeCta()}${button('/how-it-works/', 'See how it works')}</div>
 </div></section>`;
 

@@ -13,7 +13,7 @@
     else root.removeAttribute('data-theme');
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === choice)));
     const isDark = choice === 'dark' || (choice === 'system' && dark.matches);
-    meta?.setAttribute('content', isDark ? '#141414' : '#FFFEFA');
+    meta?.setAttribute('content', isDark ? '#08090C' : '#F6F2FB');
   }
 
   let current = ['light', 'dark'].includes(saved()) ? saved() : 'system';

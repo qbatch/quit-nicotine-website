@@ -17,17 +17,12 @@ export default {
   // Legal owner for the copyright line, privacy policy and terms.
   legalName: null,
 
-  // US storefront price of the one-time purchase (iOS repository ADR-017).
-  priceUSD: '24.99',
-
-  // Flip only when reviewed content actually ships in a Release build
-  // (iOS repository ADR-027 and ADR-028).
-  guidedExercisesAvailable: false,
-  supportResourcesAvailable: false,
-  programAvailable: false,
+  // Reset Pro (monthly, yearly, lifetime). Flip only when the products exist in
+  // App Store Connect. No price is shown here: the App Store sets it.
+  proOnSale: false,
 
   // Privacy policy and terms stay marked as drafts until legal review.
   legalApproved: false,
   effectiveDate: null,
-  lastUpdated: '10 December 2026',
+  lastUpdated: '17 December 2026',
 };

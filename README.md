@@ -41,16 +41,15 @@ System, Light and Dark. A manual choice is stored in `localStorage` as `reset-th
 | `legalName` | Copyright line and privacy policy |
 | `effectiveDate`, `lastUpdated` | Privacy policy dates |
 | `legalApproved` | Removes the draft notices and `noindex` from Privacy and Terms. Remove every `placeholder` span first |
-| `guidedExercisesAvailable`, `supportResourcesAvailable`, `programAvailable` | Switch wording once reviewed content ships in a Release build |
-| `priceUSD` | Planned US price |
+| `proOnSale` | Removes the "not on sale yet" wording for Reset Pro |
 
 After flipping a switch, read every page: some copy and the screenshots also need updating. Wording that assumes no release is also in `src/pages/faq.mjs` and `src/layout.mjs`.
 
 ## App screens
 
-`public/images/screens/` holds the screens the pages show, in light and dark, at 480 and 900 px (JPEG; `sips` AVIF output came out blank at 480 px, so none is used). They were captured on 2026-12-10 from a Debug simulator build (iPhone 17, iOS 26.5) of the iOS working tree, launched with `-uitest -uitest-gallery`, which seeds made-up records. Names and alt text are in `src/shots.mjs`.
+`public/images/screens/` holds the screens the pages show, in light and dark, at 480 and 900 px JPEG. They were captured on 2026-12-17 from a Debug simulator build (iPhone 17, iOS 26.5) of the iOS working tree, launched with `-uitest -uitest-reset -uitest-gallery -uitest-premium`, which seeds made-up records. Names and alt text are in `src/shots.mjs`.
 
-Craving help is drawn in HTML, not captured: Debug builds show guided exercises that a release build hides. Brand icons come from the app's `AppIcon` and the SproutMark (Fresh Loop) geometry. The older folders `assets-source/` and `public/images/app-screenshots/` show an earlier design and are not shipped.
+Colours follow the app's Lilac asset catalog. App icons come from the app's `AppIcon`. The older folders `assets-source/` and `public/images/app-screenshots/` show an earlier design and are not shipped.
 
 ## Privacy policy
 
@@ -64,9 +63,9 @@ Written from the iOS source; the terms page relies on Apple’s standard licence
 - Legal owner name; privacy policy effective date; legal and privacy review.
 - Terms: legal review, including whether Apple’s standard licence is enough. Then set `legalApproved` and `effectiveDate`.
 - Confirm the product name (the iOS project calls "Reset" a working name) and trademark availability.
-- Qualified content review in the iOS project. Until then there are no guided exercises, support contacts or paid program, and an App Store submission has known review risks (`store/app-store.md` in the iOS repository).
-- Create the US $24.99 non-consumable in App Store Connect and test it in sandbox.
+- Qualified medical review of the 90-day program and exercises; native-speaker review of translations.
+- Create the monthly, yearly and lifetime products in App Store Connect, test them in sandbox, then set `proOnSale`.
 - Test the widget and Quick log shortcut on a physical iPhone; the site mentions them.
-- Decide on countries. The site mentions only a planned United States release.
+- Decide on countries. The site names no country.
 - Retake `public/images/screens/` from the release build (see `src/shots.mjs`) and draw a wide social image.
 - Check that the App Store privacy answers match the policy.
