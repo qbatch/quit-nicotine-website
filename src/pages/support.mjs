@@ -56,6 +56,6 @@ ${pageHero('Support', 'We’re here to help.', 'Answers for the most common task
 <div class="wrap narrow"><aside class="callout"><h2>In immediate danger?</h2><p>Reset is not an emergency or live support service. Contact your local emergency number.</p></aside></div>
 <nav class="wrap" aria-label="Support topics"><ul class="cards cards-4">${CARDS.map(([id, i, t, d]) => `<li><a class="card" href="#${id}"><span class="chip-icon">${icon(i)}</span><strong>${t}</strong><span>${d}</span></a></li>`).join('')}</ul></nav>
 ${TOPICS.map(([id, title, items]) => `<section class="section compact" id="${id}"><div class="wrap narrow"><h2>${title}</h2>${faqList(items)}</div></section>`).join('')}
-<section class="section tint" id="contact"><div class="wrap narrow center-text"><h2>${config.supportEmail ? 'Contact' : 'More help'}</h2>${contact}<div class="actions center">${button('/faq/', 'Read the FAQ')}${button('/privacy-policy/', 'Privacy Policy')}${button('/terms/', 'Terms of Use')}</div></div></section>
+<section class="section tint" id="contact"><div class="wrap narrow center-text"><h2>${config.supportEmail ? 'Contact' : 'More help'}</h2>${contact}<div class="actions center">${button('/faq/', 'Read the FAQ')}${button('/privacy-policy/', 'Privacy Policy')}${button('/terms/', 'Terms and Conditions')}</div></div></section>
 `,
 };

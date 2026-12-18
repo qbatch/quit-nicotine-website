@@ -8,6 +8,8 @@ export const NAV = [
   ['/how-it-works/', 'How It Works'],
   ['/pricing/', 'Pricing'],
   ['/support/', 'Support'],
+  ['/faq/', 'FAQ'],
+  ['/privacy-policy/', 'Privacy'],
 ];
 
 export const FOOTER = [
@@ -74,7 +76,7 @@ export const paidTag = () => tag('paid', 'Pro');
  * A genuine app capture in a plain device frame. Both appearances are in the page and
  * CSS shows the one that matches the site theme, so the manual theme choice applies too.
  */
-export function phone(name, { eager = false, cls = '', sizes = '(max-width: 600px) 68vw, 300px' } = {}) {
+export function phone(name, { eager = false, cls = '', sizes = '(max-width: 600px) 68vw, 300px', pins = [] } = {}) {
   const shot = shots[name];
   if (!shot) throw new Error(`Unknown screenshot: ${name}`);
   const img = (theme) => {
@@ -83,8 +85,16 @@ export function phone(name, { eager = false, cls = '', sizes = '(max-width: 600p
 <img src="${base}-480.jpg" srcset="${base}-480.jpg 480w, ${base}-900.jpg 900w" sizes="${sizes}" width="900" height="1957" alt="${shot}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">
 </picture>`;
   };
-  return `<div class="phone ${cls}">${img('light')}${img('dark')}</div>`;
+  const pinLayer = pins.length ? `<ol class="pins" aria-hidden="true">${pins.map(([x, y], i) => `<li style="left:${x}%;top:${y}%">${i + 1}</li>`).join('')}</ol>` : '';
+  return `<div class="phone ${cls}">${img('light')}${img('dark')}${pinLayer}</div>`;
 }
+
+/** Real widget captures (Home Screen and Lock Screen) in light and dark. */
+export const widgetShot = (name, alt, w, h) => ['light', 'dark'].map((t) =>
+  `<img class="shot shot-${t}" src="/images/widgets/${name}-${t}.webp" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`).join('');
+
+/** Real Apple Watch capture inside a watch case. */
+export const watchShot = (alt, cls = '') => `<div class="watch ${cls}"><div class="watch-case"><img src="/images/screens/watch-today.jpg" width="416" height="496" alt="${alt}" loading="lazy" decoding="async"></div></div>`;
 
 export const featureCards = (items, { level = 3, cls = '' } = {}) => `<ul class="cards ${cls}">${items.map(([name, title, text]) =>
   `<li class="card reveal"><span class="chip-icon">${icon(name)}</span><h${level}>${title}</h${level}><p>${text}</p></li>`).join('')}</ul>`;
@@ -98,8 +108,8 @@ ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}<h${level}>${title}</h${lev
 </div>`;
 
 /** Alternating image and text row. */
-export function featureRow({ id = '', eyebrow, title, text, points = [], shot = null, art = '', tags = '', flip = false, level = 2 }) {
-  const media = shot ? phone(shot) : art;
+export function featureRow({ id = '', eyebrow, title, text, points = [], pins = [], shot = null, art = '', tags = '', flip = false, level = 2 }) {
+  const media = shot ? phone(shot, { pins }) : art;
   return `<section class="row${flip ? ' row-flip' : ''}${media ? '' : ' row-text'}"${id ? ` id="${id}"` : ''}>
 <div class="wrap row-grid">
 <div class="row-copy reveal">
@@ -107,6 +117,7 @@ ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
 <h${level}>${title}</h${level}>
 ${tags ? `<p class="tags">${tags}</p>` : ''}
 <p class="lede">${text}</p>
+${pins.length ? `<ol class="pin-list">${pins.map(([, , t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol>` : ''}
 ${points.length ? `<ul class="leaf-list">${points.map((p) => `<li>${p}</li>`).join('')}</ul>` : ''}
 </div>
 ${media ? `<div class="row-media reveal"><div class="stage">${media}</div></div>` : ''}

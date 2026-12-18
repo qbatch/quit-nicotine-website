@@ -348,3 +348,66 @@ a.card:hover { border-color: var(--accent); }
   .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 339px) { .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+/* Numbered pins on real screens, with an explanation list beside them */
+.pins { position: absolute; inset: 9px; list-style: none; margin: 0; padding: 0; pointer-events: none; }
+.pins li { position: absolute; display: grid; place-items: center; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 800 .85rem/1 -apple-system, "Segoe UI", sans-serif; border: 2px solid var(--surface); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 28%, transparent), 0 4px 10px rgba(0,0,0,.25); }
+@media (prefers-reduced-motion: no-preference) {
+  .pins li { animation: pin 2.4s ease-in-out infinite; }
+  .pins li:nth-child(2) { animation-delay: .3s; } .pins li:nth-child(3) { animation-delay: .6s; } .pins li:nth-child(4) { animation-delay: .9s; }
+}
+@keyframes pin { 50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 10%, transparent), 0 4px 10px rgba(0,0,0,.25); } }
+.pin-list { list-style: none; counter-reset: pin; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .65rem; }
+.pin-list li { counter-increment: pin; position: relative; display: grid; gap: .1rem; padding: .7rem .9rem .7rem 3.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--card-shadow); }
+.pin-list li::before { content: counter(pin); position: absolute; left: .8rem; top: .75rem; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 800 .8rem/1 -apple-system, "Segoe UI", sans-serif; }
+.pin-list strong { font-size: 1rem; }
+.pin-list span { color: var(--text-2); font-size: .95rem; }
+
+/* Apple Watch case around a real watch capture */
+.watch { display: flex; justify-content: center; }
+.watch-case { position: relative; width: min(220px, 70%); padding: 10px; border-radius: 58px; background: var(--frame); box-shadow: var(--shadow); }
+.watch-case::before, .watch-case::after { content: ""; position: absolute; left: 50%; width: 62%; height: 26px; transform: translateX(-50%); background: var(--frame); opacity: .85; z-index: -1; }
+.watch-case::before { top: -18px; border-radius: 14px 14px 0 0; } .watch-case::after { bottom: -18px; border-radius: 0 0 14px 14px; }
+.watch-case img { display: block; width: 100%; height: auto; border-radius: 48px; background: #000; }
+
+/* How it works: flow strip and timeline */
+.flow ol { display: flex; justify-content: center; gap: clamp(.4rem, 2vw, 1.6rem); list-style: none; padding: 0; margin: 0 0 1rem; counter-reset: none; }
+.flow li { position: relative; flex: 0 1 150px; }
+.flow li:not(:last-child)::after { content: ""; position: absolute; top: 90px; right: calc(-1 * clamp(.4rem, 2vw, 1.6rem)); width: clamp(.4rem, 2vw, 1.6rem); border-top: 3px dotted var(--accent); }
+.flow a { display: grid; justify-items: center; gap: .35rem; padding: .75rem .4rem; border-radius: 22px; text-decoration: none; color: var(--text); background: var(--soft); transition: transform .2s, box-shadow .2s; }
+.flow a:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.flow-phone { display: block; width: 64px; height: 120px; overflow: hidden; border-radius: 12px; }
+.flow .phone { width: 64px; padding: 3px; border-radius: 14px; box-shadow: none; }
+.flow .phone img { border-radius: 11px; }
+.flow-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 800 .8rem/1 -apple-system, sans-serif; }
+.flow-t { font-weight: 700; font-size: .9rem; }
+.journey { position: relative; }
+.journey::before { content: ""; position: absolute; left: 25px; top: 2rem; bottom: 2rem; width: 4px; border-radius: 4px; background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 15%, transparent)); }
+.journey-step { position: relative; padding-left: 4.25rem; scroll-margin-top: 90px; }
+.journey-number { position: absolute; left: 0; top: clamp(1.5rem, 3vw, 2.5rem); z-index: 1; box-shadow: 0 0 0 7px var(--bg); }
+.journey-copy { padding-top: .25rem; }
+.journey-media { background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent) 22%, var(--soft)), var(--soft) 70%); }
+@media (max-width: 900px) {
+  .journey-step { grid-template-columns: minmax(0, 1fr); padding-left: 3.5rem; }
+  .journey::before { left: 21px; } .journey-number { width: 44px; height: 44px; font-size: 1.25rem; }
+}
+@media (max-width: 600px) {
+  .flow ol { overflow-x: auto; justify-content: flex-start; padding-bottom: .75rem; scroll-snap-type: x proximity; }
+  .flow li { flex: 0 0 104px; scroll-snap-align: start; }
+  .flow li:not(:last-child)::after { top: 80px; }
+  .journey-step { padding-left: 3rem; }
+  .pins li { width: 24px; height: 24px; margin: -12px 0 0 -12px; font-size: .75rem; }
+}
+
+/* Widget gallery */
+.wsec { padding-top: 0; }
+.wgrid { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; }
+.wcard { display: flex; flex-direction: column; gap: .35rem; padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--card-shadow); }
+.w-s { grid-column: span 4; } .w-m { grid-column: span 6; } .w-l { grid-column: span 6; grid-row: span 2; } .w-lock { grid-column: span 6; } .w-how { grid-column: span 6; }
+.wpane { display: grid; place-items: center; flex: 1; padding: 1.25rem; border-radius: 18px; background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--accent) 24%, var(--soft)), var(--soft) 75%); }
+.wpane img { max-width: 100%; height: auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,.22)); }
+.w-s .wpane img { width: min(190px, 100%); } .w-m .wpane img { width: min(380px, 100%); } .w-l .wpane img { width: min(380px, 100%); } .w-lock .wpane img { width: min(400px, 100%); }
+.wcard h4 { margin: .75rem 0 0; font-size: 1.05rem; } .wcard p { margin: 0; color: var(--text-2); font-size: .95rem; }
+.w-how ol { margin: .5rem 0 0; padding-left: 1.2rem; color: var(--text-2); } .w-how li { margin-bottom: .5rem; }
+@media (max-width: 900px) { .w-s { grid-column: span 6; } .w-m, .w-l, .w-lock, .w-how { grid-column: span 12; } .w-l { grid-row: auto; } }
+@media (max-width: 600px) { .w-s { grid-column: span 12; } }

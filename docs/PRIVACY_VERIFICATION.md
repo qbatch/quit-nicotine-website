@@ -28,3 +28,7 @@ Spot check of the iOS working tree (`main` at `8f67b60` plus uncommitted changes
 ## Update 2026-12-17: optional analytics
 
 The app added Firebase Analytics (app commit `ca62961`), so the earlier "no third-party libraries, analytics" row no longer holds. Checked by static reading: `Reset/App/UsageSharing.swift` (consent, events, reset), `project.yml` (collection off by default, no IDFV or ad use), `Reset/Resources/PrivacyInfo.xcprivacy`, `store/privacy-policy.md` (source wording). Automatic collection by Google's software was not verified by network capture. Retention period and support contact are not decided. No legal review.
+
+## Update 2026-12-18: retention and dates
+
+Owner decisions: privacy policy effective date 18 December 2026; analytics event-data retention 14 months. The retention setting lives in the Firebase/Google Analytics console, not in the app repository (`project.yml`, `store/privacy-policy.md` and `UsageSharing.swift` hold no retention value), so it could not be verified from code. The policy states 14 months; someone with console access must confirm the setting matches. The app repository's `store/privacy-policy.md` still shows the retention as an owner-to-set placeholder and should be aligned (not changed from here).

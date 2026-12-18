@@ -71,7 +71,7 @@ ${themeControl()}
 <details class="menu">
 <summary aria-label="Menu">${icon('menu')}</summary>
 <nav class="menu-panel" aria-label="Mobile">
-<ul>${navLinks(path)}<li><a href="/faq/"${path === '/faq/' ? ' aria-current="page"' : ''}>FAQ</a></li><li><a href="/privacy-policy/"${path === '/privacy-policy/' ? ' aria-current="page"' : ''}>Privacy Policy</a></li><li><a href="/terms/"${path === '/terms/' ? ' aria-current="page"' : ''}>Terms and Conditions</a></li></ul>
+<ul>${navLinks(path)}<li><a href="/terms/"${path === '/terms/' ? ' aria-current="page"' : ''}>Terms and Conditions</a></li></ul>
 ${storeCta()}
 </nav>
 </details>

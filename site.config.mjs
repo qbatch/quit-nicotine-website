@@ -17,10 +17,11 @@ export default {
   // Legal owner for the copyright line, privacy policy and terms.
   legalName: null,
 
-  // How long Google Analytics keeps data, e.g. '2 months' or '14 months'. Match the Firebase setting.
-  analyticsRetention: null,
+  // Google Analytics event-data retention, confirmed as 14 months by the owner on 2026-12-18.
+  // The Firebase console setting itself cannot be read from code; see TEAM_LEAD_WEBSITE_ACTION_ITEMS.md.
+  analyticsRetention: '14 months',
   // Owner confirmed the privacy policy and terms were reviewed. false adds a draft notice and noindex.
   legalApproved: true,
-  effectiveDate: null,
-  lastUpdated: '17 December 2026',
+  effectiveDate: '18 December 2026',
+  lastUpdated: '18 December 2026',
 };

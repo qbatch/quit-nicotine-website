@@ -38,7 +38,7 @@ System, Light and Dark. A manual choice is stored in `localStorage` as `reset-th
 | `appStoreUrl` | Every "Coming soon" label becomes a "Download on the App Store" link. Apple's official badge may be used instead, following Apple's marketing guidelines |
 | `siteUrl` | Canonical URLs, absolute Open Graph URLs, `sitemap.xml` and its robots.txt line |
 | `supportEmail` | Shown on Support and in the privacy policy. Set `AppLinks.supportEmail` in the iOS app to the same address |
-| `analyticsRetention` | Privacy policy. Must match the Google Analytics data retention setting |
+| `analyticsRetention` | Privacy policy. Set to `14 months`; must match the Event data retention setting in the Firebase/Google Analytics console |
 | `legalName` | Copyright line and privacy policy |
 | `effectiveDate`, `lastUpdated` | Privacy policy dates |
 | `legalApproved` | Removes the draft notices and `noindex` from Privacy and Terms. Remove every `placeholder` span first |
@@ -60,12 +60,17 @@ Written from the iOS source; the terms page relies on Apple’s standard licence
 - Release the app and set `appStoreUrl`.
 - Domain: set `siteUrl`; confirm the host and its log retention in the privacy policy.
 - Support email (site and app).
-- Legal owner name; privacy policy effective date; legal and privacy review.
-- Terms: legal review, including whether Apple’s standard licence is enough. Then set `legalApproved` and `effectiveDate`.
+- Legal owner name; formal legal and privacy sign-off. `legalApproved` is `true` on the owner's word that the pages were reviewed; `effectiveDate` is 18 December 2026.
+- Terms: whether Apple’s standard licence is enough.
+- Firebase console: confirm event data retention is set to 14 months (the policy says so).
 - Confirm the product name (the iOS project calls "Reset" a working name) and trademark availability.
-- Qualified medical review of the 90-day program and exercises; native-speaker review of translations.
+- Qualified medical review of the 90-day program and exercises. Translations other than English are not native-speaker reviewed; the FAQ says so and the owner confirmed it.
 - Create the monthly, yearly and lifetime products in App Store Connect, test them in sandbox.
 - Test the widget and Quick log shortcut on a physical iPhone; the site mentions them.
 - Decide on countries. The site names no country.
 - Retake `public/images/screens/` from the release build (see `src/shots.mjs`) and draw a wide social image.
 - Check that the App Store privacy answers match the policy.
+
+## Feature and flow screens
+
+Features and How it works show real captures with numbered pins (`pins` in `src/pages/features.mjs` and `how-it-works.mjs`: `[x%, y%, title, text]`, measured on the screenshot). `public/images/screens/watch-today.jpg` is the real watch app, captured 18 December 2026 from a Debug watchOS simulator build with `-watch-sample`. `public/images/widgets/` holds real Home Screen widget captures (Today and Quick log small, medium and large, Craving help small) and a Lock Screen strip (Quick log, Craving help, Today), each in light and dark, taken on an iOS simulator from a signed Debug build with `-uitest-widgetdata`. The Widgets feature shows them through `widgetGallery()` in `src/pages/features.mjs`. Re-capture them if the widgets are redesigned. Only one Apple Watch screen is captured; the watch copy beyond it (tap a product to log one use, free craving button) is confirmed from the watch source, not from a screenshot.
