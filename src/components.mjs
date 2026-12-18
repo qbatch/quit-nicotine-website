@@ -149,7 +149,6 @@ export function pricingCards({ level = 3 } = {}) {
 <h${level}>Reset Pro</h${level}>
 <p class="price"><span>Pro</span> monthly, yearly or lifetime</p>
 <p class="plan-note"><strong>The App Store shows the price in your currency before you buy.</strong></p>
-${config.proOnSale ? '' : '<p class="notice">Not available to buy yet. Free features work without it.</p>'}
 <p>Everything in Free, plus:</p>
 <ul class="leaf-list">${PRO_FEATURES.map(([t, d]) => `<li><strong>${t}.</strong> ${d}</li>`).join('')}</ul>
 <p class="fine">Bought inside the iPhone app through Apple. Nothing is sold on this website.</p>
@@ -160,7 +159,7 @@ ${config.proOnSale ? '' : '<p class="notice">Not available to buy yet. Free feat
 export const finalCta = () => `<section class="cta"><div class="wrap cta-inner reveal">
 ${mark('mark mark-lg')}
 <h2>Start with one small step.</h2>
-<p class="lede">${config.appStoreUrl ? 'Make a plan that fits your goal.' : 'Reset is being prepared for its first release on iPhone.'}</p>
+<p class="lede">Make a plan that fits your goal.</p>
 <div class="actions center">${storeCta()}${button('/how-it-works/', 'See how it works')}</div>
 </div></section>`;
 

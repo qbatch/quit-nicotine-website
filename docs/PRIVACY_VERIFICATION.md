@@ -24,3 +24,7 @@ Re-check this table when the app changes.
 ## Update 2026-12-17
 
 Spot check of the iOS working tree (`main` at `8f67b60` plus uncommitted changes), static reading only. Changes reflected in the policy: programme reminders, add-only Photos access for achievement cards, subscriptions, language choice, over-target marking. The app no longer shows support contacts, so the support-link and copy claims were removed. No network capture or legal review.
+
+## Update 2026-12-17: optional analytics
+
+The app added Firebase Analytics (app commit `ca62961`), so the earlier "no third-party libraries, analytics" row no longer holds. Checked by static reading: `Reset/App/UsageSharing.swift` (consent, events, reset), `project.yml` (collection off by default, no IDFV or ad use), `Reset/Resources/PrivacyInfo.xcprivacy`, `store/privacy-policy.md` (source wording). Automatic collection by Google's software was not verified by network capture. Retention period and support contact are not decided. No legal review.

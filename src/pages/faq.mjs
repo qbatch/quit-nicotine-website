@@ -1,15 +1,13 @@
 import config from '../../site.config.mjs';
 import { pageHero, faqList, button } from '../components.mjs';
 
-const unsold = config.proOnSale ? '' : ' Reset Pro is not on sale yet.';
-
 export const START_FAQ = [
   ['What is Reset?', '<p>Reset Nicotine, shown as “Reset” on your iPhone, helps adults work towards quitting or cutting down on nicotine, with a personal plan, quick logging, progress tracking and craving help.</p>'],
   ['Who is Reset designed for?', '<p>Adults aged 18 or older who vape, use nicotine pouches, or smoke cigarettes or sheesha. Reset gives no medical advice, diagnosis or treatment.</p>'],
   ['Can I choose to cut down instead of quit?', '<p>Yes. Choose Cut Down with daily limits, or Quit Completely with a quit date. You can change your plan later; changes apply from today and your records are kept.</p>'],
   ['Do I have to enter how much I use?', '<p>Yes, your usual amount for each product is needed to set targets. Price, size and strength are optional.</p>'],
-  ['Which languages does Reset support?', '<p>English, French, German, Spanish, Italian, Portuguese, Russian, Dutch, Chinese (Simplified and Traditional), Tagalog, Vietnamese, Arabic, Haitian Creole, Korean and Japanese. You can choose the language in Settings. Translations other than English have not yet been reviewed by native speakers.</p>'],
-  ['Is Reset available now?', config.appStoreUrl ? `<p>Yes, on the <a href="${config.appStoreUrl}" rel="noopener">App Store</a>.</p>` : '<p>Not yet. It is being prepared for its first release on iPhone (iOS 17 or later). No date has been announced.</p>'],
+  ['Which languages does Reset support?', '<p>English, French, German, Spanish, Italian, Portuguese, Russian, Dutch, Chinese (Simplified and Traditional), Tagalog, Vietnamese, Arabic, Haitian Creole, Korean and Japanese. You can choose the language in Settings. Translations other than English were not reviewed by native speakers.</p>'],
+  ['Where do I get Reset?', config.appStoreUrl ? `<p>On the <a href="${config.appStoreUrl}" rel="noopener">App Store</a>, for iPhone with iOS 17 or later.</p>` : '<p>Reset is an iPhone app for iOS 17 or later, from the App Store.</p>'],
 ];
 
 export const USE_FAQ = [
@@ -23,7 +21,8 @@ export const USE_FAQ = [
 
 export const PRIVACY_FAQ = [
   ['Does Reset require an account?', '<p>No. There is no sign-up or sign-in.</p>'],
-  ['Does Reset upload my personal records?', '<p>No. The app has no server to send them to, and includes no analytics or advertising code. A copy leaves your devices only if you export or share it.</p>'],
+  ['Does Reset upload my personal records?', '<p>No. Your records stay on your devices. A copy leaves them only if you export or share it. Optional usage data does not include your records.</p>'],
+  ['Does Reset use analytics?', '<p>Only if you agree. It is off until you say yes when you tap Get started. When on, Google Analytics processes the screens you open and time in the app, whether you finish setup, see the paid plans or finish a purchase, purchase events, an app identifier, device and system details and your approximate country. Your products, counts, spending, nicotine figures, notes, cravings and check-ins are never sent. Turn it off in Settings, Privacy. There are no ads and no tracking across apps.</p>'],
   ['Where is my data stored?', '<p>On your iPhone. If you use the Apple Watch app, your own watch keeps a small copy of what it shows. Records are excluded from device backups.</p>'],
   ['Can I export and restore my data?', '<p>Yes. In the app’s Settings, export your records as a readable JSON file. You can restore from it when you set Reset up again.</p>'],
   ['How do I delete my data?', '<p>In Settings, choose to delete your data and confirm. This cannot be undone. Copies you exported are not affected.</p>'],
@@ -31,10 +30,10 @@ export const PRIVACY_FAQ = [
 
 export const PRICING_FAQ = [
   ['Which features are free?', '<p>Your plan, logging, History, Progress, savings, check-ins, craving help, export, restore and deletion.</p>'],
-  ['What does Reset Pro add?', `<p>The 90-day program, the Insights tab, widgets and the Apple Watch app.${unsold}</p>`],
-  ['How can I buy Reset Pro?', `<p>As a monthly or yearly subscription, or as a one-time lifetime purchase. The app shows the price and terms from the App Store before you buy.${unsold}</p>`],
+  ['What does Reset Pro add?', `<p>The 90-day program, the Insights tab, widgets and the Apple Watch app.</p>`],
+  ['How can I buy Reset Pro?', `<p>As a monthly or yearly subscription, or as a one-time lifetime purchase. The app shows the price and terms from the App Store before you buy.</p>`],
   ['How do I cancel a subscription?', '<p>In your Apple Account’s subscription settings, or with “Manage subscription” in the app. Cancel at least 24 hours before the period ends to avoid renewal. Deleting the app does not cancel it.</p>'],
-  ['How do I restore a purchase?', `<p>Choose “Restore purchases” in the app while connected and signed in with the Apple Account that bought it. This restores the purchase, not your records.${unsold}</p>`],
+  ['How do I restore a purchase?', `<p>Choose “Restore purchases” in the app while connected and signed in with the Apple Account that bought it. This restores the purchase, not your records.</p>`],
 ];
 
 const GROUPS = [['getting-started', 'Getting started', START_FAQ], ['using', 'Using Reset', USE_FAQ], ['privacy', 'Privacy', PRIVACY_FAQ], ['pricing', 'Pricing', PRICING_FAQ]];

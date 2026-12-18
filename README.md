@@ -38,10 +38,10 @@ System, Light and Dark. A manual choice is stored in `localStorage` as `reset-th
 | `appStoreUrl` | Every "Coming soon" label becomes a "Download on the App Store" link. Apple's official badge may be used instead, following Apple's marketing guidelines |
 | `siteUrl` | Canonical URLs, absolute Open Graph URLs, `sitemap.xml` and its robots.txt line |
 | `supportEmail` | Shown on Support and in the privacy policy. Set `AppLinks.supportEmail` in the iOS app to the same address |
+| `analyticsRetention` | Privacy policy. Must match the Google Analytics data retention setting |
 | `legalName` | Copyright line and privacy policy |
 | `effectiveDate`, `lastUpdated` | Privacy policy dates |
 | `legalApproved` | Removes the draft notices and `noindex` from Privacy and Terms. Remove every `placeholder` span first |
-| `proOnSale` | Removes the "not on sale yet" wording for Reset Pro |
 
 After flipping a switch, read every page: some copy and the screenshots also need updating. Wording that assumes no release is also in `src/pages/faq.mjs` and `src/layout.mjs`.
 
@@ -64,7 +64,7 @@ Written from the iOS source; the terms page relies on Apple’s standard licence
 - Terms: legal review, including whether Apple’s standard licence is enough. Then set `legalApproved` and `effectiveDate`.
 - Confirm the product name (the iOS project calls "Reset" a working name) and trademark availability.
 - Qualified medical review of the 90-day program and exercises; native-speaker review of translations.
-- Create the monthly, yearly and lifetime products in App Store Connect, test them in sandbox, then set `proOnSale`.
+- Create the monthly, yearly and lifetime products in App Store Connect, test them in sandbox.
 - Test the widget and Quick log shortcut on a physical iPhone; the site mentions them.
 - Decide on countries. The site names no country.
 - Retake `public/images/screens/` from the release build (see `src/shots.mjs`) and draw a wide social image.

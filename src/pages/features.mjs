@@ -46,7 +46,7 @@ ${pageHero('Features', 'Everything has a clear job', 'Free tools for planning, t
 <nav class="wrap chips" aria-label="Features on this page"><ul>${[...FEATURES, ...PAID].map((f) => `<li><a href="#${f.id}">${f.short}</a></li>`).join('')}</ul></nav>
 ${FEATURES.map((f, i) => featureRow({ ...f, flip: i % 2 === 1 })).join('')}
 <div class="wrap intro"><div class="section-head center"><p class="eyebrow">Reset Pro</p><h2>More tools for the same plan</h2>
-<p class="lede">Monthly, yearly or lifetime.${config.proOnSale ? '' : ' Not on sale yet.'}</p></div></div>
+<p class="lede">Monthly, yearly or lifetime.</p></div></div>
 ${PAID.map((f, i) => featureRow({ ...f, flip: i % 2 === 1, level: 3 })).join('')}
 ${finalCta()}
 `,

@@ -1,7 +1,7 @@
 import config from '../../site.config.mjs';
 import { storeCta, button, icon, phone, featureCards, productStrip, sectionHead, pricingCards, finalCta, freeTag } from '../components.mjs';
 
-const TRUST = [['offline', 'Works offline'], ['account', 'No account required'], ['ads', 'No ads'], ['tracking', 'No tracking']];
+const TRUST = [['offline', 'Works offline'], ['account', 'No account required'], ['ads', 'No ads'], ['tracking', 'No cross-app tracking']];
 
 const TABS = [
   ['today', 'Today', 'Your use against your limits, your check-in and craving help.'],
@@ -22,7 +22,7 @@ export default {
 <h1>A fresh start, <em>at your own pace.</em></h1>
 <p class="lede">Make a plan to quit or cut down, record your use in a tap, see your own progress, and get help through a craving. Your records stay on your iPhone.</p>
 <div class="actions">${storeCta()}${button('#explore', 'Explore the app')}</div>
-<p class="fine">For adults 18 and over · iOS 17 or later${config.appStoreUrl ? '' : ' · First release being prepared'}</p>
+<p class="fine">For adults 18 and over · iOS 17 or later</p>
 </div>
 <div class="hero-visual">
 ${phone('log', { cls: 'phone-back', eager: true })}
@@ -94,7 +94,7 @@ ${sectionHead('How it works', 'Three steps to begin')}
 <div class="row-copy reveal">
 <p class="eyebrow">Privacy</p>
 <h2>Your progress is personal. Your data should be too.</h2>
-<p class="lede">Your records are stored on your iPhone. Reset has no account, no server of its own, no ads and no analytics.</p>
+<p class="lede">Your records are stored on your iPhone. Reset has no account and no ads. Usage analytics is off unless you agree, and never includes your records.</p>
 <ul class="leaf-list">
 <li>Records are excluded from device backups, so keep your own export if you want a copy</li>
 <li>Export your records, and restore them from that file</li>

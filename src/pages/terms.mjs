@@ -7,7 +7,7 @@ const EULA = '<a href="https://www.apple.com/legal/internet-services/itunes/dev/
 const provider = config.legalName ? ` Reset is provided by ${config.legalName}.` : '';
 const contact = config.supportEmail
   ? `<p>Questions about these terms: <a href="mailto:${config.supportEmail}">${config.supportEmail}</a>.</p>`
-  : '<p>Reset has not been released yet. A contact address will be published here before the app is available.</p>';
+  : '';
 
 const SECTIONS = [
   ['Acceptance of these terms', `<p>These terms cover the Reset Nicotine app (“Reset”), its widgets and Apple Watch app.${provider} By using Reset you agree to them and to ${EULA}, which is the licence for the app. If the two conflict, Apple’s agreement applies.</p>`],
@@ -16,14 +16,14 @@ const SECTIONS = [
   ['Using the app', '<p>Reset is for your own personal use. Use it lawfully and as Apple’s licence allows. Do not rely on it, or on a reminder, widget or watch, for anything where failure could cause harm.</p>'],
   ['Health and medical disclaimer', '<p>Reset gives no medical advice, diagnosis or treatment, does not replace a doctor, pharmacist or other qualified professional, and is not an emergency or live support service. If you are in immediate danger, contact your local emergency number. No outcome, including quitting, is guaranteed.</p>'],
   ['Your records', '<p>Your records are stored on your devices and excluded from device backups. Keeping an exported copy is your choice and responsibility. Progress, amounts left and savings are estimates built from what you enter.</p>'],
-  ['Free features and Reset Pro', `<p>Core tools are free. Reset Pro unlocks the 90-day program, the Insights tab, widgets and the Apple Watch app. It is offered as a monthly or yearly auto-renewing subscription, or as a one-time lifetime purchase. The app shows the price and length from the App Store before you buy.${config.proOnSale ? '' : ' It is not on sale yet.'}</p>`],
+  ['Free features and Reset Pro', `<p>Core tools are free. Reset Pro unlocks the 90-day program, the Insights tab, widgets and the Apple Watch app. It is offered as a monthly or yearly auto-renewing subscription, or as a one-time lifetime purchase. The app shows the price and length from the App Store before you buy.</p>`],
   ['Subscriptions and renewal', '<p>Payment is charged to your Apple Account when you confirm. A subscription renews automatically for the same period unless you cancel at least 24 hours before the current period ends. Your account is charged for renewal within 24 hours before the period ends. Manage or cancel in your Apple Account’s subscription settings. Deleting the app does not cancel a subscription.</p>'],
   ['Payments and refunds', '<p>Apple processes payment through your Apple Account under its own terms. Refund requests go to Apple at <a href="https://reportaproblem.apple.com/" rel="noopener">reportaproblem.apple.com</a>, and Apple decides them. If a purchase is refunded, revoked or expires, Pro features are removed and free features and your records remain.</p>'],
-  ['Third-party services', '<p>Links to Reddit communities lead to a service run by others, under its own terms. Posts there are personal experiences, not medical advice.</p>'],
+  ['Third-party services', '<p>Links to Reddit communities lead to a service run by others, under its own terms. Posts there are personal experiences, not medical advice. If you agree to share usage data, Google Analytics processes it, as the <a href="/privacy-policy/">Privacy Policy</a> describes.</p>'],
   ['Intellectual property', '<p>Reset is licensed to you, not sold. The app and its content belong to its provider or licensors, and Apple’s licence sets what you may do with them.</p>'],
   ['Warranties and liability', `<p>The warranty and liability provisions of ${EULA} apply. Nothing here limits rights you have under law that cannot be limited.</p>`],
   ['Changes', '<p>The app and these terms may change. We will update this page and the date above.</p>'],
-  ['Contact', contact],
+  ...(config.supportEmail ? [['Contact', contact]] : []),
 ];
 
 export default {

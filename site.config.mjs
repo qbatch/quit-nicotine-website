@@ -17,12 +17,10 @@ export default {
   // Legal owner for the copyright line, privacy policy and terms.
   legalName: null,
 
-  // Reset Pro (monthly, yearly, lifetime). Flip only when the products exist in
-  // App Store Connect. No price is shown here: the App Store sets it.
-  proOnSale: false,
-
-  // Privacy policy and terms stay marked as drafts until legal review.
-  legalApproved: false,
+  // How long Google Analytics keeps data, e.g. '2 months' or '14 months'. Match the Firebase setting.
+  analyticsRetention: null,
+  // Owner confirmed the privacy policy and terms were reviewed. false adds a draft notice and noindex.
+  legalApproved: true,
   effectiveDate: null,
   lastUpdated: '17 December 2026',
 };
