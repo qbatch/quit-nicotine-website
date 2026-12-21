@@ -23,5 +23,5 @@ export default {
   // Owner confirmed the privacy policy and terms were reviewed. false adds a draft notice and noindex.
   legalApproved: true,
   effectiveDate: '18 December 2026',
-  lastUpdated: '18 December 2026',
+  lastUpdated: '21 December 2026',
 };
