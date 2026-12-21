@@ -16,7 +16,7 @@ Deploy the contents of `dist/` to any static host. The host must serve `folder/i
 |---|---|
 | `site.config.mjs` | Launch values and feature switches |
 | `src/layout.mjs` | Document head, header, footer, theme boot script |
-| `src/components.mjs` | Buttons, App Store CTA, phone frame, feature rows, FAQ, pricing, CTA |
+| `src/components.mjs` | Buttons, App Store CTA, phone frame, feature rows, FAQ, CTA |
 | `src/pages/` | One module per page |
 | `src/assets/` | `styles.css`, `main.js` |
 | `src/shots.mjs` | Screenshot names and alt text |
@@ -25,7 +25,7 @@ Deploy the contents of `dist/` to any static host. The host must serve `folder/i
 
 ## Routes
 
-`/`, `/features/`, `/how-it-works/`, `/pricing/`, `/support/`, `/faq/`, `/privacy-policy/`, `/terms/`, `404.html`.
+`/`, `/features/`, `/how-it-works/`, `/support/`, `/faq/`, `/privacy-policy/`, `/terms/`, `404.html`.
 
 ## Theme
 
@@ -65,7 +65,6 @@ Written from the iOS source; the terms page relies on Apple’s standard licence
 - Firebase console: confirm event data retention is set to 14 months (the policy says so).
 - Confirm the product name (the iOS project calls "Reset" a working name) and trademark availability.
 - Qualified medical review of the 90-day program and exercises. Translations other than English are not native-speaker reviewed; the FAQ says so and the owner confirmed it.
-- Create the monthly, yearly and lifetime products in App Store Connect, test them in sandbox.
 - Test the widget and Quick log shortcut on a physical iPhone; the site mentions them.
 - Decide on countries. The site names no country.
 - Retake `public/images/screens/` from the release build (see `src/shots.mjs`) and draw a wide social image.

@@ -7,7 +7,6 @@ import { layout } from './src/layout.mjs';
 import home from './src/pages/home.mjs';
 import features from './src/pages/features.mjs';
 import how from './src/pages/how-it-works.mjs';
-import pricing from './src/pages/pricing.mjs';
 import privacy from './src/pages/privacy.mjs';
 import support from './src/pages/support.mjs';
 import faq from './src/pages/faq.mjs';
@@ -16,7 +15,7 @@ import notFound from './src/pages/not-found.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, 'dist');
-const pages = [home, features, how, pricing, privacy, support, faq, terms, notFound];
+const pages = [home, features, how, privacy, support, faq, terms, notFound];
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });

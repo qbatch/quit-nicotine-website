@@ -1,5 +1,5 @@
 import config from '../../site.config.mjs';
-import { storeCta, button, icon, phone, featureCards, productStrip, sectionHead, pricingCards, finalCta, freeTag } from '../components.mjs';
+import { storeCta, button, icon, phone, featureCards, productStrip, sectionHead, finalCta, freeTag } from '../components.mjs';
 
 const TRUST = [['offline', 'Works offline'], ['account', 'No account required'], ['ads', 'No ads'], ['tracking', 'No cross-app tracking']];
 
@@ -7,7 +7,7 @@ const TABS = [
   ['today', 'Today', 'Your use against your limits, your check-in and craving help.'],
   ['progress', 'Progress', 'The 90-day program, milestones and your recent activity.'],
   ['savings', 'Savings', 'A jar that fills as your estimated savings grow.'],
-  ['insights', 'Insights', 'Use day by day, triggers and mood. Part of Reset Pro.'],
+  ['insights', 'Insights', 'Use day by day, triggers and mood.'],
 ];
 
 export default {
@@ -67,9 +67,9 @@ ${productStrip()}
 <div class="wrap">
 ${sectionHead('Beyond the tabs', 'There when you need it')}
 ${featureCards([
-  ['flag', '90-day program', 'A short activity each day with a visual roadmap. Reset Pro.'],
-  ['watch', 'Apple Watch', 'Reset on your wrist, with watchOS 10 or later. Reset Pro.'],
-  ['widget', 'Widgets', 'Home Screen and Lock Screen widgets. Reset Pro.'],
+  ['flag', '90-day program', 'A short activity each day with a visual roadmap.'],
+  ['watch', 'Apple Watch', 'Reset on your wrist, with watchOS 10 or later.'],
+  ['widget', 'Widgets', 'Home Screen and Lock Screen widgets.'],
   ['check', 'Daily check-ins', 'Confirm a nicotine-free day, with optional mood, urge and trigger notes.'],
   ['lock', 'App lock', 'Optional Face ID, Touch ID or passcode lock.'],
   ['file', 'Export and restore', 'Save a readable copy of your records, and restore from it.'],
@@ -103,14 +103,6 @@ ${sectionHead('How it works', 'Three steps to begin')}
 <div class="actions">${button('/privacy-policy/', 'Read the privacy policy')}</div>
 </div>
 <div class="row-media reveal"><div class="stage">${phone('welcome')}</div></div>
-</div>
-</section>
-
-<section class="section tint">
-<div class="wrap">
-${sectionHead('Pricing', 'Free to use. Pro for more.', 'Craving help stays free, and so do logging, history, export and deletion.')}
-${pricingCards()}
-<div class="actions center">${button('/pricing/', 'Compare free and paid')}</div>
 </div>
 </section>
 

@@ -6,14 +6,13 @@ export const NAV = [
   ['/', 'Home'],
   ['/features/', 'Features'],
   ['/how-it-works/', 'How It Works'],
-  ['/pricing/', 'Pricing'],
   ['/support/', 'Support'],
   ['/faq/', 'FAQ'],
   ['/privacy-policy/', 'Privacy'],
 ];
 
 export const FOOTER = [
-  ['Product', [['/', 'Home'], ['/features/', 'Features'], ['/how-it-works/', 'How It Works'], ['/pricing/', 'Pricing']]],
+  ['Product', [['/', 'Home'], ['/features/', 'Features'], ['/how-it-works/', 'How It Works']]],
   ['Help', [['/support/', 'Support'], ['/faq/', 'FAQ']]],
   ['Legal', [['/privacy-policy/', 'Privacy Policy'], ['/terms/', 'Terms and Conditions']]],
 ];
@@ -70,7 +69,6 @@ export const button = (href, label) => `<a class="btn btn-secondary" href="${hre
 
 export const tag = (kind, label) => `<span class="tag tag-${kind}">${label}</span>`;
 export const freeTag = () => tag('free', 'Free');
-export const paidTag = () => tag('paid', 'Pro');
 
 /**
  * A genuine app capture in a plain device frame. Both appearances are in the page and
@@ -140,32 +138,11 @@ export const FREE_FEATURES = [
   'Daily check-ins',
   'Craving help: timer, breathing and short games',
   'Data export, restore and deletion',
+  '90-day program',
+  'Insights tab',
+  'Home Screen and Lock Screen widgets',
+  'Apple Watch app',
 ];
-
-export const PRO_FEATURES = [
-  ['90-day program', 'A short activity each day, weekly check-ins, a visual roadmap, badges and cards.'],
-  ['Insights tab', 'Your use, triggers, mood and hardest time of day.'],
-  ['Widgets', 'Home Screen and Lock Screen widgets.'],
-  ['Apple Watch app', 'Reset on your wrist. Craving help on the watch stays free.'],
-];
-
-export function pricingCards({ level = 3 } = {}) {
-  return `<div class="plans">
-<div class="plan">
-<h${level}>Free</h${level}>
-<p class="price"><span>Free</span> to start and to keep using</p>
-<ul class="leaf-list">${FREE_FEATURES.map((f) => `<li>${f}</li>`).join('')}</ul>
-</div>
-<div class="plan plan-paid">
-<h${level}>Reset Pro</h${level}>
-<p class="price"><span>Pro</span> monthly, yearly or lifetime</p>
-<p class="plan-note"><strong>The App Store shows the price in your currency before you buy.</strong></p>
-<p>Everything in Free, plus:</p>
-<ul class="leaf-list">${PRO_FEATURES.map(([t, d]) => `<li><strong>${t}.</strong> ${d}</li>`).join('')}</ul>
-<p class="fine">Bought inside the iPhone app through Apple. Nothing is sold on this website.</p>
-</div>
-</div>`;
-}
 
 export const finalCta = () => `<section class="cta"><div class="wrap cta-inner reveal">
 ${mark('mark mark-lg')}
