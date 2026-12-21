@@ -1,5 +1,5 @@
 import config from '../../site.config.mjs';
-import { pageHero, featureRow, finalCta, freeTag, paidTag, artCard, watchShot, widgetShot } from '../components.mjs';
+import { pageHero, featureRow, finalCta, freeTag, artCard, watchShot, widgetShot } from '../components.mjs';
 
 const FEATURES = [
   { id: 'today', title: 'Your day at a glance', short: 'Today', shot: 'today', tags: freeTag(),
@@ -12,7 +12,7 @@ const FEATURES = [
   { id: 'logging', title: 'Log in a tap', short: 'Logging', shot: 'log', pins: [[50, 71, 'Pick a product', 'Tap the product you used. Edit or delete the entry later.'], [50, 81, 'Add a product', 'Add another product without leaving the menu.'], [50, 90.6, 'The middle button', 'Always in the tab bar, one tap from any tab.']], tags: freeTag(),
     text: 'One button in the middle of the tab bar opens your products.',
     points: ['Edit or delete an entry later', 'Today shows each product against its own limit', 'Over a limit? History marks it, and nothing is erased', 'Optional brand, size, strength and price from your own package'] },
-  { id: 'progress', title: 'Progress you can see', short: 'Progress', shot: 'progress', pins: [[50, 17, 'Your numbers', 'Program day, check-ins and days logged.'], [50, 42, 'Start the 90-day program', 'A Reset Pro feature with its own clock, separate from your plan.']], tags: freeTag(),
+  { id: 'progress', title: 'Progress you can see', short: 'Progress', shot: 'progress', pins: [[50, 17, 'Your numbers', 'Program day, check-ins and days logged.'], [50, 42, 'Start the 90-day program', 'It has its own clock, separate from your plan.']], tags: freeTag(),
     text: 'Milestones, confirmed days and your recent activity in one place.',
     points: ['A day counts as nicotine-free only when you confirm it', 'History by day, with a summary for each', 'Daily check-ins with optional mood, urge and trigger notes', 'An optional daily reminder with neutral wording'] },
   { id: 'savings', title: 'Savings Jar', short: 'Savings', shot: 'savings', pins: [[50, 30, 'The Savings Jar', 'What you have not spent, worked out from your own entries and prices.'], [50, 58, 'Pick a period', '7 days, 14 days, 30 days or overall.'], [50, 70, 'Saved each week', 'A weekly chart of your estimated savings.']], tags: freeTag(),
@@ -27,16 +27,16 @@ const FEATURES = [
 ];
 
 const PAID = [
-  { id: 'program', title: '90-day program', short: 'Program', tags: paidTag(), art: artCard('flag', 'Day by day', ['A short activity each day', 'Weekly check-ins', 'Roadmap, badges and cards']),
+  { id: 'program', title: '90-day program', short: 'Program', tags: freeTag(), art: artCard('flag', 'Day by day', ['A short activity each day', 'Weekly check-ins', 'Roadmap, badges and cards']),
     text: 'Daily support alongside your plan, starting on the day you tap Start.',
     points: ['Missed days stay open', 'Share an achievement card if you choose; it holds no nicotine figures', 'Education, not medical treatment'] },
-  { id: 'insights', title: 'Insights', short: 'Insights', shot: 'insights', pins: [[50, 18.5, 'At a glance', 'Logs in 7 days, compared with last week, and cravings.'], [50, 44, 'Day by day', 'What you used, by product, over 7, 14, 30 days or overall.'], [50, 69, 'What sets it off', 'Tag a trigger when you log a craving or check in.']], tags: paidTag(),
+  { id: 'insights', title: 'Insights', short: 'Insights', shot: 'insights', pins: [[50, 18.5, 'At a glance', 'Logs in 7 days, compared with last week, and cravings.'], [50, 44, 'Day by day', 'What you used, by product, over 7, 14, 30 days or overall.'], [50, 69, 'What sets it off', 'Tag a trigger when you log a craving or check in.']], tags: freeTag(),
     text: 'Look back at what you have logged.',
     points: ['Use day by day', 'What sets it off, how your days felt and your hardest window', 'Counts of your own entries, not a diagnosis'] },
-  { id: 'widgets', title: 'Widgets', short: 'Widgets', tags: paidTag(),
+  { id: 'widgets', title: 'Widgets', short: 'Widgets', tags: freeTag(),
     text: 'Your day, quick logging and craving help from the Home Screen and Lock Screen, without opening the app.',
     points: ['Counts stay hidden until you turn them on in Reset’s settings', 'Craving help from the Lock Screen stays free'] },
-  { id: 'watch', title: 'Apple Watch', short: 'Watch', tags: paidTag(), art: watchShot('Reset on Apple Watch showing Vape, Cigarettes, Pouches and Sheesha against their daily limits'),
+  { id: 'watch', title: 'Apple Watch', short: 'Watch', tags: freeTag(), art: watchShot('Reset on Apple Watch showing Vape, Cigarettes, Pouches and Sheesha against their daily limits'),
     text: 'Reset on Apple Watch, with watchOS 10 or later.',
     points: ['Each product against its daily limit, with over-limit use highlighted', 'Log a use from your wrist', 'Craving help on the watch stays free'] },
 ];
@@ -62,13 +62,13 @@ const widgetGallery = () => `<section class="section wsec" aria-labelledby="wg-t
 export default {
   path: '/features/',
   title: 'Features — Reset Nicotine',
-  description: 'Quit or cut-down plans, quick logging, progress, a Savings Jar and craving help. Reset Pro adds a 90-day program, Insights, widgets and Apple Watch.',
+  description: 'Quit or cut-down plans, quick logging, progress, a Savings Jar and craving help. Includes a 90-day program, Insights, widgets and Apple Watch, all free.',
   body: `
-${pageHero('Features', 'Every feature, shown on the real screen', 'Numbered points on each screen explain what you are looking at. Free tools come first; Reset Pro features are labelled.')}
+${pageHero('Features', 'Every feature, shown on the real screen', 'Numbered points on each screen explain what you are looking at. Everything is free.')}
 <nav class="wrap chips" aria-label="Features on this page"><ul>${[...FEATURES, ...PAID].map((f) => `<li><a href="#${f.id}">${f.short}</a></li>`).join('')}</ul></nav>
 ${FEATURES.map((f, i) => featureRow({ ...f, flip: i % 2 === 1 })).join('')}
-<div class="wrap intro"><div class="section-head center"><p class="eyebrow">Reset Pro</p><h2>More tools for the same plan</h2>
-<p class="lede">Monthly, yearly or lifetime.</p></div></div>
+<div class="wrap intro"><div class="section-head center"><p class="eyebrow">Also included</p><h2>More tools for the same plan</h2>
+<p class="lede">Free, like the rest.</p></div></div>
 ${PAID.map((f, i) => featureRow({ ...f, flip: i % 2 === 1, level: 3 }) + (f.id === 'widgets' ? widgetGallery() : '')).join('')}
 ${finalCta()}
 `,

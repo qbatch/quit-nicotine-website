@@ -15,16 +15,7 @@ const TOPICS = [
     ['I logged something by mistake', '<p>Open History and edit or delete the entry.</p>'],
     ['How do I turn on a reminder?', '<p>In Settings, turn on the daily reminder. It is off until you do.</p>'],
   ]],
-  ['purchases', 'Purchases and payments', [
-    ['How do I get Reset Pro?', '<p>Inside the app, as a monthly or yearly subscription or a one-time lifetime purchase. The App Store shows the price before you buy.</p>'],
-    ['How is payment handled?', '<p>Through your Apple Account, by Apple. This website sells nothing and the app’s developer does not receive your card details.</p>'],
-    ['How do I cancel a subscription?', '<p>Open your Apple Account’s subscription settings, or choose “Manage subscription” in the app. Deleting the app does not cancel it.</p>'],
-    ['How do I restore a purchase?', '<p>Choose “Restore purchases” in the app while connected and signed in with the Apple Account that bought it.</p>'],
-    ['How do I ask for a refund?', '<p>Apple decides refunds. Sign in at <a href="https://reportaproblem.apple.com/" rel="noopener">reportaproblem.apple.com</a> and select the purchase. A refunded purchase removes Pro features only; free tools and your records stay.</p>'],
-    ['My purchase says “waiting for approval”', '<p>It needs approval, for example through Ask to Buy. Pro turns on when it is approved.</p>'],
-  ]],
   ['trouble', 'Troubleshooting', [
-    ['A widget is locked', '<p>Widgets are part of Reset Pro. Craving help stays free.</p>'],
     ['A widget asks me to open Reset', '<p>Set up your plan first, then choose your quick log products in Settings.</p>'],
     ['A widget cannot record while my iPhone is locked', '<p>Unlock the iPhone and try again. Your records are protected while it is locked.</p>'],
     ['My Apple Watch shows old numbers or a waiting entry', '<p>Open Reset on both devices while they are near each other. Entries wait on the watch until the iPhone confirms them.</p>'],
@@ -42,7 +33,6 @@ const TOPICS = [
 
 const CARDS = [
   ['general', 'phone', 'Using the app', 'Goals, products, entries and reminders'],
-  ['purchases', 'card', 'Purchases', 'Payment, restore and refunds'],
   ['trouble', 'tool', 'Troubleshooting', 'Widgets, watch, savings and prices'],
   ['data', 'file', 'Your data', 'Export, move and delete'],
 ];
@@ -50,7 +40,7 @@ const CARDS = [
 export default {
   path: '/support/',
   title: 'Support — Reset Nicotine',
-  description: 'Help with Reset: using the app, purchases and refunds, widgets and Apple Watch, troubleshooting, and exporting or deleting your data.',
+  description: 'Help with Reset: using the app, widgets and Apple Watch, troubleshooting, and exporting or deleting your data.',
   body: `
 ${pageHero('Support', 'We’re here to help.', 'Answers for the most common tasks and problems.')}
 <div class="wrap narrow"><aside class="callout"><h2>In immediate danger?</h2><p>Reset is not an emergency or live support service. Contact your local emergency number.</p></aside></div>
