@@ -5,7 +5,7 @@ const TRUST = [['offline', 'Works offline'], ['account', 'No account required'],
 
 const TABS = [
   ['today', 'Today', 'Your use against your limits, your check-in and craving help.'],
-  ['progress', 'Progress', 'The 90-day program, milestones and your recent activity.'],
+  ['progress', 'Program', 'The 90-day program, milestones and your recent activity.'],
   ['savings', 'Savings', 'A jar that fills as your estimated savings grow.'],
   ['insights', 'Insights', 'Use day by day, triggers and mood.'],
 ];
@@ -36,7 +36,7 @@ ${phone('today', { cls: 'phone-front', eager: true })}
 
 <section class="section" id="explore">
 <div class="wrap">
-${sectionHead('Explore the app', 'Small steps, kept simple', 'Four tabs and a Log button. Screens show made-up sample records.')}
+${sectionHead('Explore the app', 'Small steps, kept simple', 'Four tabs and an SOS button. Screens show made-up sample records.')}
 <ul class="tabs">${TABS.map(([shot, title, text]) => `<li class="reveal"><h3>${title}</h3><p>${text}</p>${phone(shot, { sizes: '(max-width: 600px) 68vw, 240px' })}</li>`).join('')}</ul>
 </div>
 </section>

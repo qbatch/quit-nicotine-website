@@ -12,7 +12,7 @@ export const START_FAQ = [
 ];
 
 export const USE_FAQ = [
-  ['How do I log nicotine use?', '<p>Tap the log button and choose the product. You can edit or delete an entry later.</p>'],
+  ['How do I log nicotine use?', '<p>On Today, tap the + on the product’s tile. You can edit or delete an entry later.</p>'],
   ['What happens if I go over my target?', '<p>The entry is saved and History marks it as over your daily target. Nothing is erased, and you carry on with your plan.</p>'],
   ['How does craving help work?', '<p>Open craving help from Today and start a two-minute timer. Breathe at a slow pace or play a short game while it runs, then log the craving if you like. It is free.</p>'],
   ['What is the 90-day program?', '<p>A short activity each day, weekly check-ins, a visual roadmap, badges and cards. It starts when you tap Start and is separate from your quit or cut-down plan. It is education, not medical treatment.</p>'],
